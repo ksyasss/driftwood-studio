@@ -19,7 +19,8 @@
     header { padding: 44px 16px 36px; text-align: center; }
     header h1 { font-family: Georgia, serif; font-size: 44px; font-weight: 500; letter-spacing: 0.03em; line-height: 1.15; }
     header p { font-family: Georgia, serif; font-style: italic; font-size: 16px; color: var(--muted); margin-top: 6px; }
-    main { width: 100%; max-width: 600px; margin: 0 auto; padding: 0 20px; flex: 1; }
+    main { width: 100%; max-width: 600px; margin: 0 auto; padding: 0 20px; flex: 1; transition: opacity 0.25s ease, transform 0.25s ease; }
+    main.root-bounce { opacity: 0.45; transform: translateY(4px); }
     .gallery-row { display: flex; gap: 14px; align-items: flex-start; }
     .main-img-wrap { flex: 1; aspect-ratio: 4/4.3; background: var(--surface); border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 6px 24px rgba(44,34,30,0.06); cursor: zoom-in; }
     .main-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
@@ -116,7 +117,7 @@
       <p>Авторские предметы интерьера из дерева</p>
     </a>
   </header>
-  <main>
+  <main id="app-main">
     <div id="product-screen">
       <div class="gallery-row">
         <div class="main-img-wrap" onclick="openLightbox()">
@@ -238,6 +239,115 @@
     let curCol = "Все работы", filtered = [...products], idx = 0, currentPhotoIdx = 0;
     document.getElementById("footer-tg").href = TG_URL + TG;
 
+    /* === НАВИГАЦИЯ ПО КНОПКЕ И СВАЙПУ «НАЗАД» (ANDROID И IPHONE) === */
+    let stepCounter = 0;
+    let isRestoringHistory = false;
+
+    function getSnapshot(isRoot = false) {
+      const isGrid = document.getElementById("collection-screen").style.display === "block";
+      const isDetail = document.getElementById("detail-view").style.display === "block";
+      const isLb = document.getElementById("lightbox-modal").classList.contains("open");
+      let view = "summary";
+      if (isGrid) view = "grid";
+      else if (isDetail) view = "detail";
+      return {
+        dwApp: true,
+        isRoot: isRoot,
+        step: stepCounter,
+        curCol: curCol,
+        idx: idx,
+        photoIdx: currentPhotoIdx,
+        view: view,
+        lightbox: isLb
+      };
+    }
+
+    function pushNavState() {
+      if (isRestoringHistory) return;
+      stepCounter += 1;
+      const snap = getSnapshot(false);
+      history.pushState(snap, "", "#s" + stepCounter);
+    }
+
+    function triggerRootRefreshFeedback() {
+      const mainEl = document.getElementById("app-main");
+      mainEl.classList.add("root-bounce");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      setTimeout(() => mainEl.classList.remove("root-bounce"), 260);
+    }
+
+    function applySnapshot(snap) {
+      isRestoringHistory = true;
+      curCol = snap.curCol || "Все работы";
+      filtered = curCol === "Все работы" ? [...products] : products.filter(p => p.collection === curCol);
+      if (!filtered.length) filtered = [...products];
+      idx = Math.min(snap.idx || 0, filtered.length - 1);
+
+      if (snap.view === "grid") {
+        drawCollectionGrid(curCol);
+      } else {
+        document.getElementById("collection-screen").style.display = "none";
+        document.getElementById("product-screen").style.display = "block";
+        renderProduct();
+        if (typeof snap.photoIdx === "number") setActivePhoto(snap.photoIdx);
+        if (snap.view === "detail") {
+          document.getElementById("summary-view").style.display = "none";
+          document.getElementById("detail-view").style.display = "block";
+        } else {
+          document.getElementById("detail-view").style.display = "none";
+          document.getElementById("summary-view").style.display = "block";
+        }
+      }
+
+      if (snap.lightbox) {
+        updateLightboxView();
+        document.getElementById("lightbox-modal").classList.add("open");
+      } else {
+        document.getElementById("lightbox-modal").classList.remove("open");
+      }
+      isRestoringHistory = false;
+    }
+
+    function initHistoryChain() {
+      const rootSnap = getSnapshot(true);
+      history.replaceState(rootSnap, "", "#home");
+      stepCounter = 1;
+      const entrySnap = getSnapshot(false);
+      history.pushState(entrySnap, "", "#s1");
+    }
+
+    window.addEventListener("popstate", (e) => {
+      const state = e.state;
+      if (!state || !state.dwApp) {
+        isRestoringHistory = true;
+        curCol = "Все работы";
+        filtered = [...products];
+        idx = 0;
+        document.getElementById("lightbox-modal").classList.remove("open");
+        document.getElementById("collection-screen").style.display = "none";
+        document.getElementById("product-screen").style.display = "block";
+        document.getElementById("detail-view").style.display = "none";
+        document.getElementById("summary-view").style.display = "block";
+        renderProduct();
+        isRestoringHistory = false;
+        history.replaceState(getSnapshot(true), "", "#home");
+        stepCounter = 1;
+        history.pushState(getSnapshot(false), "", "#s1");
+        triggerRootRefreshFeedback();
+        return;
+      }
+
+      if (state.isRoot) {
+        applySnapshot(state);
+        stepCounter = 1;
+        history.pushState(getSnapshot(false), "", "#s1");
+        triggerRootRefreshFeedback();
+        return;
+      }
+
+      applySnapshot(state);
+    });
+
     function renderCollections() {
       const box = document.getElementById("collections-list");
       box.innerHTML = "";
@@ -254,7 +364,7 @@
       });
     }
 
-    function openCollectionGrid(c) {
+    function drawCollectionGrid(c) {
       curCol = c;
       filtered = products.filter(p => p.collection === c);
       document.getElementById("grid-col-title").textContent = c;
@@ -268,8 +378,10 @@
           idx = i;
           document.getElementById("collection-screen").style.display = "none";
           document.getElementById("product-screen").style.display = "block";
-          showSummaryView();
+          document.getElementById("detail-view").style.display = "none";
+          document.getElementById("summary-view").style.display = "block";
           renderProduct();
+          pushNavState();
           window.scrollTo({ top: 0, behavior: "smooth" });
         };
         grid.appendChild(card);
@@ -277,6 +389,11 @@
       document.getElementById("product-screen").style.display = "none";
       document.getElementById("collection-screen").style.display = "block";
       renderCollections();
+    }
+
+    function openCollectionGrid(c) {
+      drawCollectionGrid(c);
+      pushNavState();
       window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
@@ -286,8 +403,11 @@
       idx = 0;
       document.getElementById("collection-screen").style.display = "none";
       document.getElementById("product-screen").style.display = "block";
-      showSummaryView();
+      document.getElementById("detail-view").style.display = "none";
+      document.getElementById("summary-view").style.display = "block";
       renderProduct();
+      pushNavState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function setActivePhoto(photoIndex) {
@@ -327,13 +447,24 @@
       renderCollections();
     }
 
-    function showDetailView() { document.getElementById("summary-view").style.display = "none"; document.getElementById("detail-view").style.display = "block"; }
-    function showSummaryView() { document.getElementById("detail-view").style.display = "none"; document.getElementById("summary-view").style.display = "block"; }
+    function showDetailView() {
+      document.getElementById("summary-view").style.display = "none";
+      document.getElementById("detail-view").style.display = "block";
+      pushNavState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function showSummaryView() {
+      document.getElementById("detail-view").style.display = "none";
+      document.getElementById("summary-view").style.display = "block";
+      pushNavState();
+    }
 
     function nextProduct() {
       if (filtered.length <= 1) return;
       idx = (idx + 1) % filtered.length;
       renderProduct();
+      pushNavState();
     }
 
     function updateLightboxView() {
@@ -346,14 +477,26 @@
       document.getElementById("lb-next-btn").style.display = showNav;
     }
 
-    function openLightbox() { updateLightboxView(); document.getElementById("lightbox-modal").classList.add("open"); }
+    function openLightbox() {
+      updateLightboxView();
+      document.getElementById("lightbox-modal").classList.add("open");
+      pushNavState();
+    }
+
     function stepLightbox(dir) {
       const p = filtered[idx];
       if (!p || p.images.length <= 1) return;
       setActivePhoto((currentPhotoIdx + dir + p.images.length) % p.images.length);
       updateLightboxView();
     }
-    function closeLightbox() { document.getElementById("lightbox-modal").classList.remove("open"); }
+
+    function closeLightbox() {
+      if (!document.getElementById("lightbox-modal").classList.contains("open")) return;
+      document.getElementById("lightbox-modal").classList.remove("open");
+      if (!isRestoringHistory && history.state && history.state.lightbox) {
+        history.back();
+      }
+    }
 
     document.addEventListener("keydown", (e) => {
       if (!document.getElementById("lightbox-modal").classList.contains("open")) return;
@@ -368,6 +511,7 @@
     swipeArea.addEventListener("touchend", (e) => { const t = e.changedTouches.item(0); if (!t) return; const diff = t.clientX - touchStartX; if (Math.abs(diff) > 40) stepLightbox(diff < 0 ? 1 : -1); }, { passive: true });
 
     renderProduct();
+    initHistoryChain();
   </script>
 </body>
 </html>
