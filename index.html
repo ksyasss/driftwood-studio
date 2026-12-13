@@ -14,6 +14,9 @@
       --border: rgba(44, 34, 30, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html {
+      overflow-anchor: none;
+    }
     body {
       background-color: #FAF6F0;
       color: var(--text);
@@ -24,6 +27,7 @@
       line-height: 1.5;
       position: relative;
       overflow-x: hidden;
+      overflow-anchor: none;
     }
 
     /* === ФОН: МЯГКИЕ РАССЕЯННЫЕ СВЕТОВЫЕ ОБЛАКА (ORGANIC MESH GRADIENT) === */
@@ -201,7 +205,7 @@
   </div>
 
   <header>
-    <a href="#home" onclick="resetToAll(); return false;">
+    <a href="javascript:void(0)" onclick="resetToAll()">
       <h1>Driftwood Studio</h1>
       <p>Авторские предметы интерьера из дерева</p>
     </a>
@@ -222,9 +226,9 @@
         <div id="product-price" class="product-price"></div>
 
         <div class="actions">
-          <button id="details-btn" class="btn btn-primary" onclick="showDetailView()">Детальнее</button>
+          <button type="button" id="details-btn" class="btn btn-primary" onclick="showDetailView(event)">Детальнее</button>
           <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
-          <button class="btn btn-outline" onclick="nextProduct()">Хочу ещё...</button>
+          <button type="button" class="btn btn-outline" onclick="nextProduct()">Хочу ещё...</button>
         </div>
 
         <div id="detail-drawer" class="detail-drawer">
@@ -233,7 +237,7 @@
             <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
             <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
           </div>
-          <span class="back-link" onclick="showSummaryView()">Свернуть описание</span>
+          <span class="back-link" onclick="showSummaryView(event)">Свернуть описание</span>
         </div>
       </div>
     </div>
@@ -269,11 +273,11 @@
   </footer>
 
   <div id="lightbox-modal" class="modal-bg" onclick="if(event.target===this) closeLightbox()">
-    <button class="lb-close" onclick="closeLightbox()">✕</button>
+    <button type="button" class="lb-close" onclick="closeLightbox()">✕</button>
     <div class="lb-wrap" id="lb-swipe-area">
-      <button id="lb-prev-btn" class="lb-nav lb-prev" onclick="stepLightbox(-1)">‹</button>
+      <button type="button" id="lb-prev-btn" class="lb-nav lb-prev" onclick="stepLightbox(-1)">‹</button>
       <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-      <button id="lb-next-btn" class="lb-nav lb-next" onclick="stepLightbox(1)">›</button>
+      <button type="button" id="lb-next-btn" class="lb-nav lb-next" onclick="stepLightbox(1)">›</button>
     </div>
     <div id="lb-counter" class="lb-counter"></div>
   </div>
@@ -327,7 +331,6 @@
     document.getElementById("footer-tg").href = TG_URL + TG;
 
     let isRestoringHistory = false;
-    let navSeq = 0;
     let guardCycle = 0;
 
     function setDetailsState(open) {
@@ -364,8 +367,7 @@
 
     function pushNavState() {
       if (isRestoringHistory) return;
-      navSeq += 1;
-      history.pushState(getSnapshot(), "", "#v" + navSeq);
+      history.pushState(getSnapshot(), "");
     }
 
     function triggerRootRefreshFeedback() {
@@ -419,9 +421,8 @@
     function buildHashGuard() {
       guardCycle += 1;
       isRestoringHistory = true;
-      history.replaceState({ dwRoot: true }, "", "#home-" + guardCycle);
-      location.hash = "start-" + guardCycle;
-      history.replaceState({ dwGuard: true }, "", "#start-" + guardCycle);
+      history.replaceState({ dwRoot: true }, "");
+      history.pushState({ dwGuard: true, cycle: guardCycle }, "");
       isRestoringHistory = false;
     }
 
@@ -448,6 +449,7 @@
 
       COLS.forEach(c => {
         const b = document.createElement("button");
+        b.type = "button";
         b.textContent = c;
         b.className = "col-btn" + (c === highlightedCol ? " active" : "");
         b.onclick = () => (c === curCol && isGrid) ? resetToAll() : openCollectionGrid(c);
@@ -525,6 +527,7 @@
       thumbs.innerHTML = "";
       p.images.forEach((src, i) => {
         const b = document.createElement("button");
+        b.type = "button";
         b.className = "thumb-btn";
         b.innerHTML = `<img src="${src}" alt="">`;
         b.onclick = () => setActivePhoto(i);
@@ -534,14 +537,22 @@
       renderCollections();
     }
 
-    function showDetailView() {
+    function showDetailView(e) {
+      if (e) e.preventDefault();
+      const y = window.pageYOffset || document.documentElement.scrollTop;
       setDetailsState(true);
       pushNavState();
+      window.scrollTo(0, y);
+      requestAnimationFrame(() => window.scrollTo(0, y));
     }
 
-    function showSummaryView() {
+    function showSummaryView(e) {
+      if (e) e.preventDefault();
+      const y = window.pageYOffset || document.documentElement.scrollTop;
       setDetailsState(false);
       pushNavState();
+      window.scrollTo(0, y);
+      requestAnimationFrame(() => window.scrollTo(0, y));
     }
 
     function nextProduct() {
