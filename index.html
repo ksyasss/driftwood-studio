@@ -220,7 +220,7 @@
         <div id="thumbnails" class="thumbs-col"></div>
       </div>
 
-      <div class="product-info">
+      <div id="product-info-anchor" class="product-info">
         <h2 id="product-title" class="product-title"></h2>
         <div class="product-collection-line">Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection)"></span></div>
         <div id="product-price" class="product-price"></div>
@@ -228,7 +228,7 @@
         <div class="actions">
           <button type="button" id="details-btn" class="btn btn-primary" onclick="showDetailView(event)">Детальнее</button>
           <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
-          <button type="button" class="btn btn-outline" onclick="nextProduct()">Хочу ещё...</button>
+          <button type="button" class="btn btn-outline" onclick="nextProduct(event)">Хочу ещё...</button>
         </div>
 
         <div id="detail-drawer" class="detail-drawer">
@@ -292,7 +292,7 @@
         name: "Светильник «Угольный спил»",
         collection: "Свет",
         price: "9 500 ₽",
-        legend: "Когда дерево встречается с огнём, рождается новая фактура — глубокая, бархатистая, хранящая память о годовых кольцах. Внутри природного дупла прячется тёплый янтарный свет, который вечером превращает комнату в тихое лесное убежище.",
+        legend: "Когда дерево встречается с огнём, рождается новая фактура — глубокая, бархатистая, хранящая память о годовых кольцах. Внутри природного дупла прячется тёплый янтарный свет, который вечером превращает комнату в тихое лесное убеще.",
         materials: "Цельный спил массива дерева, глубокий ручной обжиг, браширование, натуральное масло с воском, ретро-лампа Эдисона (в комплекте), провод с выключателем.",
         size: "Высота 26 см, диаметр основания 18 см",
         images: ["lamp1.jpg", "lamp2.jpg", "lamp3.jpg"]
@@ -555,12 +555,39 @@
       requestAnimationFrame(() => window.scrollTo(0, y));
     }
 
-    function nextProduct() {
+    function nextProduct(e) {
+      if (e) e.preventDefault();
       if (filtered.length <= 1) return;
-      idx = (idx + 1) % filtered.length;
-      setDetailsState(false);
+
+      const anchor = document.getElementById("product-info-anchor");
+      const anchorTopBefore = anchor ? anchor.getBoundingClientRect().top : null;
+      const keepDetailsOpen = isDetailsOpen;
+
+      if (filtered.length === 2) {
+        idx = 1 - idx;
+      } else {
+        let nextIdx = idx;
+        while (nextIdx === idx) {
+          nextIdx = Math.floor(Math.random() * filtered.length);
+        }
+        idx = nextIdx;
+      }
+
       renderProduct();
+      setDetailsState(keepDetailsOpen);
       pushNavState();
+
+      if (anchor && anchorTopBefore !== null) {
+        const compensateScroll = () => {
+          const anchorTopAfter = anchor.getBoundingClientRect().top;
+          const delta = anchorTopAfter - anchorTopBefore;
+          if (Math.abs(delta) > 0.5) {
+            window.scrollBy(0, delta);
+          }
+        };
+        compensateScroll();
+        requestAnimationFrame(compensateScroll);
+      }
     }
 
     function updateLightboxView() {
