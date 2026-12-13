@@ -112,7 +112,7 @@
 </head>
 <body>
   <header>
-    <a href="#" onclick="resetToAll(); return false;">
+    <a href="#home" onclick="resetToAll(); return false;">
       <h1>Driftwood studio</h1>
       <p>Авторские предметы интерьера из дерева</p>
     </a>
@@ -239,12 +239,12 @@
     let curCol = "Все работы", filtered = [...products], idx = 0, currentPhotoIdx = 0;
     document.getElementById("footer-tg").href = TG_URL + TG;
 
-    /* === УСИЛЕННАЯ ЗАЩИТА НА ПЕРВОМ ЭКРАНЕ И ЦЕПОЧКА «НАЗАД» (ANDROID / IPHONE) === */
-    let stepCounter = 0;
+    /* === ЗАЩИТА ПЕРВОГО ЭКРАНА И ЦЕПОЧКА «НАЗАД» (ANDROID + IPHONE) === */
     let isRestoringHistory = false;
-    let guardArmed = false;
+    let navSeq = 0;
+    let hasUserInteracted = false;
 
-    function getSnapshot(isRoot = false) {
+    function getSnapshot() {
       const isGrid = document.getElementById("collection-screen").style.display === "block";
       const isDetail = document.getElementById("detail-view").style.display === "block";
       const isLb = document.getElementById("lightbox-modal").classList.contains("open");
@@ -253,8 +253,6 @@
       else if (isDetail) view = "detail";
       return {
         dwApp: true,
-        isRoot: isRoot,
-        step: stepCounter,
         curCol: curCol,
         idx: idx,
         photoIdx: currentPhotoIdx,
@@ -263,37 +261,27 @@
       };
     }
 
-    function armRootBuffer() {
-      if (guardArmed) return;
-      guardArmed = true;
-      const rootSnap = getSnapshot(true);
-      history.replaceState(rootSnap, "", "#home");
-      history.pushState(rootSnap, "", "#guard1");
-      stepCounter = 1;
-      history.pushState(getSnapshot(false), "", "#s1");
-    }
-
-    function ensureSentinelBuffer() {
-      const rootSnap = getSnapshot(true);
-      history.replaceState(rootSnap, "", "#home");
-      history.pushState(rootSnap, "", "#guard1");
-      stepCounter = 1;
-      history.pushState(getSnapshot(false), "", "#s1");
-    }
-
-    function pushNavState() {
-      if (isRestoringHistory) return;
-      if (!guardArmed) armRootBuffer();
-      stepCounter += 1;
-      const snap = getSnapshot(false);
-      history.pushState(snap, "", "#s" + stepCounter);
-    }
-
     function triggerRootRefreshFeedback() {
       const mainEl = document.getElementById("app-main");
+      mainEl.classList.remove("root-bounce");
+      void mainEl.offsetWidth;
       mainEl.classList.add("root-bounce");
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => mainEl.classList.remove("root-bounce"), 260);
+    }
+
+    function resetRootState() {
+      isRestoringHistory = true;
+      curCol = "Все работы";
+      filtered = [...products];
+      idx = 0;
+      document.getElementById("lightbox-modal").classList.remove("open");
+      document.getElementById("collection-screen").style.display = "none";
+      document.getElementById("product-screen").style.display = "block";
+      document.getElementById("detail-view").style.display = "none";
+      document.getElementById("summary-view").style.display = "block";
+      renderProduct();
+      isRestoringHistory = false;
     }
 
     function applySnapshot(snap) {
@@ -328,31 +316,48 @@
       isRestoringHistory = false;
     }
 
-    function resetRootState() {
-      isRestoringHistory = true;
-      curCol = "Все работы";
-      filtered = [...products];
-      idx = 0;
-      document.getElementById("lightbox-modal").classList.remove("open");
-      document.getElementById("collection-screen").style.display = "none";
-      document.getElementById("product-screen").style.display = "block";
-      document.getElementById("detail-view").style.display = "none";
-      document.getElementById("summary-view").style.display = "block";
-      renderProduct();
-      isRestoringHistory = false;
+    function pushNavState() {
+      if (isRestoringHistory) return;
+      navSeq += 1;
+      history.pushState(getSnapshot(), "", "#v" + navSeq);
     }
 
-    ["pointerdown", "touchstart", "keydown"].forEach(evt => {
+    function plantRootBarrier() {
+      navSeq += 1;
+      history.pushState({ dwBarrier: true }, "", "#start" + navSeq);
+    }
+
+    // Инициализируем корень (#home) и первый барьер
+    history.replaceState({ dwRoot: true }, "", "#home");
+    plantRootBarrier();
+
+    // Фиксируем каждое касание/клик пользователя, чтобы мобильные браузеры (Chrome/Safari)
+    // не блокировали повторную установку барьера по политике History Manipulation Intervention
+    ["pointerdown", "touchstart", "mousedown", "keydown"].forEach(evt => {
       window.addEventListener(evt, () => {
-        if (!guardArmed) armRootBuffer();
-      }, { once: true, passive: true });
+        hasUserInteracted = true;
+        if (history.state && history.state.dwRoot) {
+          plantRootBarrier();
+        }
+      }, { capture: true, passive: true });
     });
 
     window.addEventListener("popstate", (e) => {
       const state = e.state;
-      if (!state || !state.dwApp || state.isRoot) {
+      // Если пользователь откатился до корневой точки (#home)
+      if (!state || state.dwRoot || (!state.dwApp && !state.dwBarrier)) {
         resetRootState();
-        ensureSentinelBuffer();
+        triggerRootRefreshFeedback();
+        // Если было касание, восстанавливаем барьер; если нет — ставим асинхронно
+        setTimeout(() => {
+          if (history.state && history.state.dwRoot) {
+            plantRootBarrier();
+          }
+        }, 10);
+        return;
+      }
+      if (state.dwBarrier) {
+        resetRootState();
         triggerRootRefreshFeedback();
         return;
       }
@@ -522,7 +527,6 @@
     swipeArea.addEventListener("touchend", (e) => { const t = e.changedTouches.item(0); if (!t) return; const diff = t.clientX - touchStartX; if (Math.abs(diff) > 40) stepLightbox(diff < 0 ? 1 : -1); }, { passive: true });
 
     renderProduct();
-    armRootBuffer();
   </script>
 </body>
 </html>
