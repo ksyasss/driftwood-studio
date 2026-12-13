@@ -239,9 +239,10 @@
     let curCol = "Все работы", filtered = [...products], idx = 0, currentPhotoIdx = 0;
     document.getElementById("footer-tg").href = TG_URL + TG;
 
-    /* === НАВИГАЦИЯ ПО КНОПКЕ И СВАЙПУ «НАЗАД» (ANDROID И IPHONE) === */
+    /* === УСИЛЕННАЯ ЗАЩИТА НА ПЕРВОМ ЭКРАНЕ И ЦЕПОЧКА «НАЗАД» (ANDROID / IPHONE) === */
     let stepCounter = 0;
     let isRestoringHistory = false;
+    let guardArmed = false;
 
     function getSnapshot(isRoot = false) {
       const isGrid = document.getElementById("collection-screen").style.display === "block";
@@ -262,8 +263,27 @@
       };
     }
 
+    function armRootBuffer() {
+      if (guardArmed) return;
+      guardArmed = true;
+      const rootSnap = getSnapshot(true);
+      history.replaceState(rootSnap, "", "#home");
+      history.pushState(rootSnap, "", "#guard1");
+      stepCounter = 1;
+      history.pushState(getSnapshot(false), "", "#s1");
+    }
+
+    function ensureSentinelBuffer() {
+      const rootSnap = getSnapshot(true);
+      history.replaceState(rootSnap, "", "#home");
+      history.pushState(rootSnap, "", "#guard1");
+      stepCounter = 1;
+      history.pushState(getSnapshot(false), "", "#s1");
+    }
+
     function pushNavState() {
       if (isRestoringHistory) return;
+      if (!guardArmed) armRootBuffer();
       stepCounter += 1;
       const snap = getSnapshot(false);
       history.pushState(snap, "", "#s" + stepCounter);
@@ -308,43 +328,34 @@
       isRestoringHistory = false;
     }
 
-    function initHistoryChain() {
-      const rootSnap = getSnapshot(true);
-      history.replaceState(rootSnap, "", "#home");
-      stepCounter = 1;
-      const entrySnap = getSnapshot(false);
-      history.pushState(entrySnap, "", "#s1");
+    function resetRootState() {
+      isRestoringHistory = true;
+      curCol = "Все работы";
+      filtered = [...products];
+      idx = 0;
+      document.getElementById("lightbox-modal").classList.remove("open");
+      document.getElementById("collection-screen").style.display = "none";
+      document.getElementById("product-screen").style.display = "block";
+      document.getElementById("detail-view").style.display = "none";
+      document.getElementById("summary-view").style.display = "block";
+      renderProduct();
+      isRestoringHistory = false;
     }
+
+    ["pointerdown", "touchstart", "keydown"].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (!guardArmed) armRootBuffer();
+      }, { once: true, passive: true });
+    });
 
     window.addEventListener("popstate", (e) => {
       const state = e.state;
-      if (!state || !state.dwApp) {
-        isRestoringHistory = true;
-        curCol = "Все работы";
-        filtered = [...products];
-        idx = 0;
-        document.getElementById("lightbox-modal").classList.remove("open");
-        document.getElementById("collection-screen").style.display = "none";
-        document.getElementById("product-screen").style.display = "block";
-        document.getElementById("detail-view").style.display = "none";
-        document.getElementById("summary-view").style.display = "block";
-        renderProduct();
-        isRestoringHistory = false;
-        history.replaceState(getSnapshot(true), "", "#home");
-        stepCounter = 1;
-        history.pushState(getSnapshot(false), "", "#s1");
+      if (!state || !state.dwApp || state.isRoot) {
+        resetRootState();
+        ensureSentinelBuffer();
         triggerRootRefreshFeedback();
         return;
       }
-
-      if (state.isRoot) {
-        applySnapshot(state);
-        stepCounter = 1;
-        history.pushState(getSnapshot(false), "", "#s1");
-        triggerRootRefreshFeedback();
-        return;
-      }
-
       applySnapshot(state);
     });
 
@@ -511,7 +522,7 @@
     swipeArea.addEventListener("touchend", (e) => { const t = e.changedTouches.item(0); if (!t) return; const diff = t.clientX - touchStartX; if (Math.abs(diff) > 40) stepLightbox(diff < 0 ? 1 : -1); }, { passive: true });
 
     renderProduct();
-    initHistoryChain();
+    armRootBuffer();
   </script>
 </body>
 </html>
