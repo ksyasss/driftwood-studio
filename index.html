@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Driftwood studio — Авторские предметы интерьера из дерева</title>
+  <title>Driftwood Studio — Авторские предметы интерьера из дерева</title>
   <style>
     :root {
       --bg: #FAF6F0;
@@ -81,7 +81,7 @@
     }
 
     a { text-decoration: none; color: inherit; }
-    header { padding: 44px 16px 36px; text-align: center; }
+    header { width: 100%; max-width: 600px; margin: 0 auto; padding: 44px 20px 36px; text-align: left; }
     header h1 { font-family: Georgia, serif; font-size: 44px; font-weight: 500; letter-spacing: 0.03em; line-height: 1.15; }
     header p { font-family: Georgia, serif; font-style: italic; font-size: 16px; color: var(--muted); margin-top: 6px; }
     main { width: 100%; max-width: 600px; margin: 0 auto; padding: 0 20px; flex: 1; transition: opacity 0.25s ease, transform 0.25s ease; }
@@ -156,7 +156,7 @@
     }
 
     @media (max-width: 540px) {
-      header { padding: 28px 16px 24px; }
+      header { padding: 28px 20px 24px; }
       header h1 { font-size: 32px; }
       .gallery-row { gap: 10px; }
       .thumbs-col { width: 72px; gap: 8px; }
@@ -184,7 +184,7 @@
 
   <header>
     <a href="#home" onclick="resetToAll(); return false;">
-      <h1>Driftwood studio</h1>
+      <h1>Driftwood Studio</h1>
       <p>Авторские предметы интерьера из дерева</p>
     </a>
   </header>
@@ -239,7 +239,7 @@
 
   <footer>
     <p class="footer-brand">
-      <span class="f-line">2026 Driftwood studio<span class="f-dot">. </span></span>
+      <span class="f-line">2026 Driftwood Studio<span class="f-dot">. </span></span>
       <span class="f-line">Авторские предметы интерьера из дерева</span>
     </p>
     <p class="footer-sub">
@@ -498,7 +498,7 @@
       document.getElementById("detail-legend").textContent = p.legend;
       document.getElementById("detail-materials").textContent = p.materials;
       document.getElementById("detail-size").textContent = p.size;
-      const msg = encodeURIComponent("Здравствуйте! Хочу купить изделие из Driftwood studio: «" + p.name + "» (" + p.price + ").");
+      const msg = encodeURIComponent("Здравствуйте! Хочу купить изделие из Driftwood Studio: «" + p.name + "» (" + p.price + ").");
       document.getElementById("buy-tg-btn").href = TG_URL + TG + "?text=" + msg;
 
       const thumbs = document.getElementById("thumbnails");
