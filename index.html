@@ -109,13 +109,31 @@
     .btn-outline { background: rgba(255, 255, 255, 0.52); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 4px 16px rgba(44, 34, 30, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.95); }
     .btn-outline:hover { background: rgba(255, 255, 255, 0.82); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
 
-    .detail-price-row { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
-    .detail-price-big { font-size: 22px; font-weight: 500; }
-    .detail-sections { margin-top: 24px; display: flex; flex-direction: column; gap: 18px; }
+    /* Плавное раскрытие подробностей прямо под карточкой без скачка страницы */
+    .detail-drawer {
+      overflow: hidden;
+      max-height: 0;
+      opacity: 0;
+      transform: translateY(-6px);
+      transition: max-height 0.42s ease, opacity 0.32s ease, transform 0.32s ease;
+    }
+    .detail-drawer.open {
+      max-height: 900px;
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .detail-sections {
+      margin-top: 24px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(44, 34, 30, 0.1);
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
     .detail-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
     .detail-legend { font-size: 14.5px; font-style: italic; line-height: 1.6; }
     .detail-text { font-size: 14.5px; line-height: 1.55; }
-    .back-link { display: inline-block; margin-top: 20px; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+    .back-link { display: inline-block; margin-top: 18px; font-size: 13px; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
     .back-link:hover { color: var(--text); }
 
     .col-grid-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; gap: 12px; }
@@ -198,28 +216,25 @@
         <div id="thumbnails" class="thumbs-col"></div>
       </div>
 
-      <div id="summary-view" class="product-info">
+      <div class="product-info">
         <h2 id="product-title" class="product-title"></h2>
         <div class="product-collection-line">Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection)"></span></div>
         <div id="product-price" class="product-price"></div>
+
         <div class="actions">
-          <button class="btn btn-primary" onclick="showDetailView()">Детальнее</button>
+          <button id="details-btn" class="btn btn-primary" onclick="showDetailView()">Детальнее</button>
+          <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
           <button class="btn btn-outline" onclick="nextProduct()">Хочу ещё...</button>
         </div>
-      </div>
 
-      <div id="detail-view" class="product-info" style="display: none;">
-        <h2 id="detail-title" class="product-title"></h2>
-        <div class="detail-price-row">
-          <span id="detail-price" class="detail-price-big"></span>
-          <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Хочу купить</a>
+        <div id="detail-drawer" class="detail-drawer">
+          <div class="detail-sections">
+            <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
+            <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
+            <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
+          </div>
+          <span class="back-link" onclick="showSummaryView()">Свернуть описание</span>
         </div>
-        <div class="detail-sections">
-          <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
-          <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
-          <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
-        </div>
-        <span class="back-link" onclick="showSummaryView()">← Вернуться к витрине</span>
       </div>
     </div>
 
@@ -308,19 +323,35 @@
     ];
 
     let curCol = "Все работы", filtered = [...products], idx = 0, currentPhotoIdx = 0;
+    let isDetailsOpen = false;
     document.getElementById("footer-tg").href = TG_URL + TG;
 
     let isRestoringHistory = false;
     let navSeq = 0;
     let guardCycle = 0;
 
+    function setDetailsState(open) {
+      isDetailsOpen = open;
+      const drawer = document.getElementById("detail-drawer");
+      const detailsBtn = document.getElementById("details-btn");
+      const buyBtn = document.getElementById("buy-tg-btn");
+      if (open) {
+        drawer.classList.add("open");
+        detailsBtn.style.display = "none";
+        buyBtn.style.display = "inline-flex";
+      } else {
+        drawer.classList.remove("open");
+        buyBtn.style.display = "none";
+        detailsBtn.style.display = "inline-flex";
+      }
+    }
+
     function getSnapshot() {
       const isGrid = document.getElementById("collection-screen").style.display === "block";
-      const isDetail = document.getElementById("detail-view").style.display === "block";
       const isLb = document.getElementById("lightbox-modal").classList.contains("open");
       let view = "summary";
       if (isGrid) view = "grid";
-      else if (isDetail) view = "detail";
+      else if (isDetailsOpen) view = "detail";
       return {
         dwApp: true,
         curCol: curCol,
@@ -354,8 +385,7 @@
       document.getElementById("lightbox-modal").classList.remove("open");
       document.getElementById("collection-screen").style.display = "none";
       document.getElementById("product-screen").style.display = "block";
-      document.getElementById("detail-view").style.display = "none";
-      document.getElementById("summary-view").style.display = "block";
+      setDetailsState(false);
       renderProduct();
       isRestoringHistory = false;
     }
@@ -374,13 +404,7 @@
         document.getElementById("product-screen").style.display = "block";
         renderProduct();
         if (typeof snap.photoIdx === "number") setActivePhoto(snap.photoIdx);
-        if (snap.view === "detail") {
-          document.getElementById("summary-view").style.display = "none";
-          document.getElementById("detail-view").style.display = "block";
-        } else {
-          document.getElementById("detail-view").style.display = "none";
-          document.getElementById("summary-view").style.display = "block";
-        }
+        setDetailsState(snap.view === "detail");
       }
 
       if (snap.lightbox) {
@@ -445,8 +469,7 @@
           idx = i;
           document.getElementById("collection-screen").style.display = "none";
           document.getElementById("product-screen").style.display = "block";
-          document.getElementById("detail-view").style.display = "none";
-          document.getElementById("summary-view").style.display = "block";
+          setDetailsState(false);
           renderProduct();
           pushNavState();
           window.scrollTo({ top: 0, behavior: "smooth" });
@@ -470,8 +493,7 @@
       idx = 0;
       document.getElementById("collection-screen").style.display = "none";
       document.getElementById("product-screen").style.display = "block";
-      document.getElementById("detail-view").style.display = "none";
-      document.getElementById("summary-view").style.display = "block";
+      setDetailsState(false);
       renderProduct();
       pushNavState();
       window.scrollTo({ top: 0, behavior: "smooth" });
@@ -493,8 +515,6 @@
       document.getElementById("product-title").textContent = p.name;
       document.getElementById("product-collection").textContent = p.collection;
       document.getElementById("product-price").textContent = p.price;
-      document.getElementById("detail-title").textContent = p.name;
-      document.getElementById("detail-price").textContent = p.price;
       document.getElementById("detail-legend").textContent = p.legend;
       document.getElementById("detail-materials").textContent = p.materials;
       document.getElementById("detail-size").textContent = p.size;
@@ -515,21 +535,19 @@
     }
 
     function showDetailView() {
-      document.getElementById("summary-view").style.display = "none";
-      document.getElementById("detail-view").style.display = "block";
+      setDetailsState(true);
       pushNavState();
-      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
     function showSummaryView() {
-      document.getElementById("detail-view").style.display = "none";
-      document.getElementById("summary-view").style.display = "block";
+      setDetailsState(false);
       pushNavState();
     }
 
     function nextProduct() {
       if (filtered.length <= 1) return;
       idx = (idx + 1) % filtered.length;
+      setDetailsState(false);
       renderProduct();
       pushNavState();
     }
