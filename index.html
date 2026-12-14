@@ -95,22 +95,28 @@
     .main-img-wrap.is-empty {
       cursor: default;
       background: rgba(255, 255, 255, 0.58);
-      border: 1px dashed rgba(44, 34, 30, 0.22);
+      border: 1.5px dashed rgba(74, 50, 36, 0.24);
       box-shadow: none;
-    }
-    .main-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .slot-placeholder {
-      width: 100%;
-      height: 100%;
       display: flex;
       align-items: center;
       justify-content: center;
-      text-align: center;
-      padding: 16px;
-      font-size: 13px;
-      color: var(--muted);
-      letter-spacing: 0.02em;
     }
+    .empty-slot-placeholder {
+      text-align: center;
+      color: var(--muted);
+      font-size: 14px;
+      padding: 16px;
+      line-height: 1.4;
+    }
+    .empty-slot-placeholder strong {
+      display: block;
+      font-family: Georgia, serif;
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 4px;
+    }
+    .main-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .zoom-badge {
       position: absolute;
       right: 12px;
@@ -148,7 +154,7 @@
     .product-title { font-family: Georgia, serif; font-size: 28px; font-weight: 500; line-height: 1.25; }
     .product-collection-line { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
     .collection-link { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--text); }
-    .product-price { font-size: 18px; font-weight: 500; margin-top: 10px; min-height: 27px; }
+    .product-price { font-size: 18px; font-weight: 500; margin-top: 10px; }
     .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; align-items: center; }
 
     .btn {
@@ -214,14 +220,24 @@
     .grid-card { cursor: pointer; text-align: left; }
     .grid-card-img { width: 100%; aspect-ratio: 1/1.05; border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06); }
     .grid-card-img.is-empty {
-      background: rgba(255, 255, 255, 0.58);
-      border: 1px dashed rgba(44, 34, 30, 0.22);
+      background: rgba(255, 255, 255, 0.56);
+      border: 1.5px dashed rgba(74, 50, 36, 0.24);
       box-shadow: none;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--muted);
+      font-size: 12.5px;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .grid-card:hover .grid-card-img.is-empty {
+      background: rgba(255, 255, 255, 0.82);
+      border-color: rgba(74, 50, 36, 0.42);
     }
     .grid-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
     .grid-card:hover .grid-card-img img { transform: scale(1.03); }
     .grid-card-name { font-size: 13px; font-weight: 500; color: var(--text); margin-top: 7px; line-height: 1.3; }
-    .grid-card-price { font-size: 12.5px; color: var(--muted); margin-top: 2px; min-height: 18px; }
+    .grid-card-price { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
     .collections-sec { margin-top: 44px; text-align: left; }
     .collections-sec h3 { font-family: Georgia, serif; font-size: 21px; font-weight: 500; margin-bottom: 14px; }
@@ -371,7 +387,10 @@
       <div class="gallery-row">
         <div id="main-img-wrap" class="main-img-wrap" onclick="openLightbox(true)">
           <img id="main-image" src="" alt="" />
-          <div id="main-placeholder" class="slot-placeholder" style="display: none;"></div>
+          <div id="empty-slot-box" class="empty-slot-placeholder" style="display: none;">
+            <strong id="empty-slot-label"></strong>
+            <span>Фото и описание скоро появятся</span>
+          </div>
           <div id="zoom-badge" class="zoom-badge">
             <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
               <circle cx="11" cy="11" r="8"></circle>
@@ -449,17 +468,16 @@
       return {
         name: `Слот ${slotNumber}`,
         collection,
-        price: "",
-        legend: "",
-        materials: "",
-        size: "",
+        price: "—",
+        legend: "—",
+        materials: "—",
+        size: "—",
         images: [],
         empty: true
       };
     }
 
     const products = [
-      // Коллекция: Свет (6 слотов)
       {
         name: "Светильник «Угольный спил»",
         collection: "Свет",
@@ -483,7 +501,6 @@
       makeEmptySlot("Свет", 5),
       makeEmptySlot("Свет", 6),
 
-      // Коллекция: Коряги и скульптура (6 слотов)
       {
         name: "Дрифтвуд-скульптура «Течение»",
         collection: "Коряги и скульптура",
@@ -499,7 +516,6 @@
       makeEmptySlot("Коряги и скульптура", 5),
       makeEmptySlot("Коряги и скульптура", 6),
 
-      // Коллекция: Предметы интерьера (6 слотов)
       {
         name: "Сервировочная доска «Край леса»",
         collection: "Предметы интерьера",
@@ -516,8 +532,8 @@
       makeEmptySlot("Предметы интерьера", 6)
     ];
 
-    let curCol = "Все работы";
-    let filtered = [...products];
+    let curCol = "Свет";
+    let filtered = products.filter((p) => p.collection === curCol);
     let idx = 0;
     let currentPhotoIdx = 0;
     let detailOpen = false;
@@ -598,15 +614,14 @@
       const box = document.getElementById("collections-list");
       box.innerHTML = "";
       const activeItem = filtered[idx];
-      const isGrid = document.getElementById("collection-screen").style.display === "block";
-      const highlightedCol = (curCol !== "Все работы" || isGrid) ? curCol : (activeItem ? activeItem.collection : "");
+      const highlightedCol = (curCol && curCol !== "Все работы") ? curCol : (activeItem ? activeItem.collection : "");
 
       COLS.forEach((c) => {
         const b = document.createElement("button");
         b.type = "button";
         b.textContent = c;
         b.className = "col-btn" + (c === highlightedCol ? " active" : "");
-        b.onclick = () => (c === curCol && isGrid) ? resetToAll(true) : openCollectionGrid(c, true);
+        b.onclick = () => openCollectionGrid(c, true);
         box.appendChild(b);
       });
     }
@@ -620,10 +635,10 @@
       filtered.forEach((item, i) => {
         const card = document.createElement("div");
         card.className = "grid-card";
-        if (item.images && item.images.length > 0) {
-          card.innerHTML = `<div class="grid-card-img"><img src="${item.images[0]}" alt=""></div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">${item.price}</div>`;
+        if (item.empty || !item.images.length) {
+          card.innerHTML = `<div class="grid-card-img is-empty">${item.name}</div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">—</div>`;
         } else {
-          card.innerHTML = `<div class="grid-card-img is-empty"><div class="slot-placeholder">${item.name}</div></div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">${item.price}</div>`;
+          card.innerHTML = `<div class="grid-card-img"><img src="${item.images[0]}" alt=""></div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">${item.price}</div>`;
         }
         card.onclick = () => {
           idx = i;
@@ -643,8 +658,8 @@
     }
 
     function resetToAll(push = false) {
-      curCol = "Все работы";
-      filtered = [...products];
+      curCol = "Свет";
+      filtered = products.filter((p) => p.collection === curCol);
       idx = 0;
       detailOpen = false;
       lightboxOpen = false;
@@ -657,7 +672,7 @@
 
     function setActivePhoto(photoIndex) {
       const p = filtered[idx];
-      if (!p || !p.images || !p.images[photoIndex]) return;
+      if (!p || !p.images[photoIndex]) return;
       currentPhotoIdx = photoIndex;
       document.getElementById("main-image").src = p.images[photoIndex];
       Array.from(document.getElementById("thumbnails").children).forEach((el, k) => {
@@ -668,38 +683,36 @@
     function renderProduct() {
       const p = filtered[idx];
       if (!p) return;
-      const hasImages = Array.isArray(p.images) && p.images.length > 0;
-      const mainWrap = document.getElementById("main-img-wrap");
-      const mainImg = document.getElementById("main-image");
-      const mainPlaceholder = document.getElementById("main-placeholder");
-      const zoomBadge = document.getElementById("zoom-badge");
-
-      if (hasImages) {
-        mainWrap.classList.remove("is-empty");
-        mainImg.style.display = "block";
-        mainPlaceholder.style.display = "none";
-        zoomBadge.style.display = "flex";
-      } else {
-        mainWrap.classList.add("is-empty");
-        mainImg.style.display = "none";
-        mainImg.removeAttribute("src");
-        mainPlaceholder.textContent = p.name;
-        mainPlaceholder.style.display = "flex";
-        zoomBadge.style.display = "none";
-      }
-
       document.getElementById("product-title").textContent = p.name;
       document.getElementById("product-collection").textContent = p.collection;
       document.getElementById("product-price").textContent = p.price;
-      document.getElementById("detail-legend").textContent = p.legend || "—";
-      document.getElementById("detail-materials").textContent = p.materials || "—";
-      document.getElementById("detail-size").textContent = p.size || "—";
-      const msg = encodeURIComponent("Здравствуйте! Хочу купить изделие из Driftwood Studio: «" + p.name + "»" + (p.price ? " (" + p.price + ")" : "") + ".");
+      document.getElementById("detail-legend").textContent = p.legend;
+      document.getElementById("detail-materials").textContent = p.materials;
+      document.getElementById("detail-size").textContent = p.size;
+      const msg = encodeURIComponent("Здравствуйте! Хочу купить изделие из Driftwood Studio: «" + p.name + "» (" + p.price + ").");
       document.getElementById("buy-tg-btn").href = TG_URL + TG + "?text=" + msg;
 
+      const wrap = document.getElementById("main-img-wrap");
+      const mainImg = document.getElementById("main-image");
+      const emptyBox = document.getElementById("empty-slot-box");
+      const zoomBadge = document.getElementById("zoom-badge");
       const thumbs = document.getElementById("thumbnails");
       thumbs.innerHTML = "";
-      if (hasImages) {
+
+      if (p.empty || !p.images.length) {
+        wrap.classList.add("is-empty");
+        mainImg.style.display = "none";
+        mainImg.removeAttribute("src");
+        zoomBadge.style.display = "none";
+        emptyBox.style.display = "block";
+        document.getElementById("empty-slot-label").textContent = p.name;
+        thumbs.style.display = "none";
+      } else {
+        wrap.classList.remove("is-empty");
+        mainImg.style.display = "block";
+        zoomBadge.style.display = "flex";
+        emptyBox.style.display = "none";
+        thumbs.style.display = "flex";
         p.images.forEach((src, i) => {
           const b = document.createElement("button");
           b.type = "button";
@@ -709,9 +722,8 @@
           thumbs.appendChild(b);
         });
         setActivePhoto(0);
-      } else {
-        currentPhotoIdx = 0;
       }
+
       applyDetailUI();
       renderCollections();
     }
@@ -733,12 +745,11 @@
     }
 
     function nextProduct(push = false) {
-      const currentItem = filtered[idx];
-      if (!currentItem) return;
-      if (curCol === "Все работы") {
-        curCol = currentItem.collection;
+      const current = filtered[idx];
+      if (current) {
+        curCol = current.collection;
         filtered = products.filter((p) => p.collection === curCol);
-        const foundIdx = filtered.indexOf(currentItem);
+        const foundIdx = filtered.indexOf(current);
         idx = foundIdx >= 0 ? foundIdx : 0;
       }
       if (filtered.length <= 1) return;
@@ -762,7 +773,7 @@
 
     function updateLightboxView() {
       const p = filtered[idx];
-      if (!p || !p.images || !p.images.length) return;
+      if (!p || !p.images.length) return;
       document.getElementById("lightbox-img").src = p.images[currentPhotoIdx];
       document.getElementById("lb-counter").textContent = `${currentPhotoIdx + 1} / ${p.images.length}`;
       const showNav = p.images.length > 1 ? "flex" : "none";
@@ -772,7 +783,7 @@
 
     function openLightbox(push = false) {
       const p = filtered[idx];
-      if (!p || !p.images || !p.images.length) return;
+      if (!p || p.empty || !p.images.length) return;
       lightboxOpen = true;
       updateLightboxView();
       document.getElementById("lightbox-modal").classList.add("open");
@@ -781,7 +792,7 @@
 
     function stepLightbox(dir) {
       const p = filtered[idx];
-      if (!p || !p.images || p.images.length <= 1) return;
+      if (!p || p.images.length <= 1) return;
       setActivePhoto((currentPhotoIdx + dir + p.images.length) % p.images.length);
       updateLightboxView();
     }
@@ -800,8 +811,8 @@
         needRearm = true;
         return;
       }
-      curCol = st.curCol || "Все работы";
-      filtered = curCol === "Все работы" ? [...products] : products.filter((p) => p.collection === curCol);
+      curCol = st.curCol && st.curCol !== "Все работы" ? st.curCol : "Свет";
+      filtered = products.filter((p) => p.collection === curCol);
       idx = typeof st.idx === "number" && filtered[st.idx] ? st.idx : 0;
       detailOpen = Boolean(st.detailOpen);
       lightboxOpen = Boolean(st.lightboxOpen);
@@ -812,12 +823,12 @@
         document.getElementById("collection-screen").style.display = "none";
         document.getElementById("product-screen").style.display = "block";
         renderProduct();
-        if (typeof st.currentPhotoIdx === "number") {
+        if (typeof st.currentPhotoIdx === "number" && filtered[idx] && filtered[idx].images.length) {
           setActivePhoto(st.currentPhotoIdx);
         }
       }
 
-      if (lightboxOpen) {
+      if (lightboxOpen && filtered[idx] && filtered[idx].images.length) {
         updateLightboxView();
         document.getElementById("lightbox-modal").classList.add("open");
       } else {
