@@ -158,34 +158,43 @@
     .col-btn:hover { background: rgba(255, 255, 255, 0.82); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
     .col-btn.active { background: rgba(74, 50, 36, 0.85); color: #FCFBF9; border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 6px 18px rgba(74, 50, 36, 0.22); }
 
-    /* Двухколоночная раскладка только для компьютеров */
+    /* === ДВУХКОЛОНОЧНАЯ РАСКЛАДКА ТОЛЬКО ДЛЯ КОМПЬЮТЕРА === */
     @media (min-width: 900px) {
       header,
       main {
         max-width: 1060px;
+        padding-left: 32px;
+        padding-right: 32px;
       }
-      main:not(.grid-mode) {
+      #product-screen {
         display: grid;
-        grid-template-columns: 560px minmax(0, 1fr);
+        grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
         column-gap: 44px;
         align-items: start;
       }
-      main:not(.grid-mode) #product-screen {
-        display: contents;
-      }
-      main:not(.grid-mode) .gallery-row {
+      .gallery-row {
         grid-column: 1;
-        grid-row: 1 / span 3;
+        grid-row: 1 / span 2;
       }
-      main:not(.grid-mode) #product-info-anchor {
+      .product-info {
         grid-column: 2;
         grid-row: 1;
         margin-top: 0;
       }
-      main:not(.grid-mode) .collections-sec {
+      .collections-sec {
         grid-column: 2;
         grid-row: 2;
-        margin-top: 36px;
+        margin-top: 38px;
+      }
+      #product-screen.is-collection-view {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+      }
+      #product-screen.is-collection-view .collections-sec {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 44px;
       }
     }
 
@@ -243,49 +252,51 @@
     </a>
   </header>
   <main id="app-main">
-    <div id="product-screen">
-      <div class="gallery-row">
-        <div class="main-img-wrap" onclick="openLightbox()">
-          <img id="main-image" src="" alt="" />
-          <div class="zoom-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
-        </div>
-        <div id="thumbnails" class="thumbs-col"></div>
-      </div>
-
-      <div id="product-info-anchor" class="product-info">
-        <h2 id="product-title" class="product-title"></h2>
-        <div class="product-collection-line">Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection)"></span></div>
-        <div id="product-price" class="product-price"></div>
-
-        <div class="actions">
-          <button type="button" id="details-btn" class="btn btn-primary" onclick="showDetailView(event)">Детальнее</button>
-          <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
-          <button type="button" class="btn btn-outline" onclick="nextProduct(event)">Хочу ещё...</button>
-        </div>
-
-        <div id="detail-drawer" class="detail-drawer">
-          <div class="detail-sections">
-            <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
-            <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
-            <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
+    <div id="layout-shell">
+      <div id="product-screen">
+        <div class="gallery-row">
+          <div class="main-img-wrap" onclick="openLightbox()">
+            <img id="main-image" src="" alt="" />
+            <div class="zoom-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
           </div>
-          <span class="back-link" onclick="showSummaryView(event)">Свернуть описание</span>
+          <div id="thumbnails" class="thumbs-col"></div>
         </div>
+
+        <div id="product-info-anchor" class="product-info">
+          <h2 id="product-title" class="product-title"></h2>
+          <div class="product-collection-line">Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection)"></span></div>
+          <div id="product-price" class="product-price"></div>
+
+          <div class="actions">
+            <button type="button" id="details-btn" class="btn btn-primary" onclick="showDetailView(event)">Детальнее</button>
+            <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
+            <button type="button" class="btn btn-outline" onclick="nextProduct(event)">Хочу ещё...</button>
+          </div>
+
+          <div id="detail-drawer" class="detail-drawer">
+            <div class="detail-sections">
+              <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
+              <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
+              <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
+            </div>
+            <span class="back-link" onclick="showSummaryView(event)">Свернуть описание</span>
+          </div>
+        </div>
+
+        <div id="collection-screen" style="display: none;">
+          <div class="col-grid-header">
+            <h2 id="grid-col-title" class="col-grid-title"></h2>
+            <span class="back-link" style="margin-top:0;" onclick="resetToAll()">← Все работы</span>
+          </div>
+          <div id="collection-grid" class="col-grid"></div>
+        </div>
+
+        <section class="collections-sec">
+          <h3>Коллекции</h3>
+          <div id="collections-list" class="collections-list"></div>
+        </section>
       </div>
     </div>
-
-    <div id="collection-screen" style="display: none;">
-      <div class="col-grid-header">
-        <h2 id="grid-col-title" class="col-grid-title"></h2>
-        <span class="back-link" style="margin-top:0;" onclick="resetToAll()">← Все работы</span>
-      </div>
-      <div id="collection-grid" class="col-grid"></div>
-    </div>
-
-    <section class="collections-sec">
-      <h3>Коллекции</h3>
-      <div id="collections-list" class="collections-list"></div>
-    </section>
   </main>
 
   <footer>
@@ -324,7 +335,7 @@
         name: "Светильник «Угольный спил»",
         collection: "Свет",
         price: "9 500 ₽",
-        legend: "Когда дерево встречается с огнём, рождается новая фактура — глубокая, бархатистая, хранящая память о годовых кольцах. Внутри природного дупла прячется тёплый янтарный свет, который вечером превращает комнату в тихое лесное убежище.",
+        legend: "Когда дерево встречается с огнём, рождается новая фактура — глубокая, бархатистая, хранящая память о годовых кольцах. Внутри природного дупла прячется тёплый янтарный свет, который вечером превращает комнату в тихое лесное убеще.",
         materials: "Цельный спил массива дерева, глубокий ручной обжиг, браширование, натуральное масло с воском, ретро-лампа Эдисона (в комплекте), провод с выключателем.",
         size: "Высота 26 см, диаметр основания 18 см",
         images: ["lamp1.jpg", "lamp2.jpg", "lamp3.jpg"]
@@ -365,35 +376,22 @@
     let isRestoringHistory = false;
     let guardCycle = 0;
 
-    function attachSmartImageFallback(imgEl, originalSrc) {
-      const dot = originalSrc.lastIndexOf(".");
-      if (dot === -1) return;
-      const base = originalSrc.slice(0, dot);
-      const ext = originalSrc.slice(dot + 1);
-      const candidates = [
-        originalSrc,
-        base + "." + ext.toUpperCase(),
-        base + ".jpeg",
-        base + ".JPEG",
-        base + ".png",
-        base + ".PNG",
-        base + ".webp",
-        base + ".WEBP"
-      ].filter((v, i, arr) => arr.indexOf(v) === i);
-      let step = 0;
-      imgEl.onerror = () => {
-        step += 1;
-        if (step < candidates.length) {
-          imgEl.src = candidates[step];
-        } else {
-          imgEl.onerror = null;
-        }
-      };
-    }
-
-    function setImgSrc(imgEl, src) {
-      attachSmartImageFallback(imgEl, src);
-      imgEl.src = src;
+    function setProductViewVisible(showProduct) {
+      const shell = document.getElementById("product-screen");
+      const gallery = shell.querySelector(".gallery-row");
+      const info = document.getElementById("product-info-anchor");
+      const gridScreen = document.getElementById("collection-screen");
+      if (showProduct) {
+        shell.classList.remove("is-collection-view");
+        gallery.style.display = "flex";
+        info.style.display = "block";
+        gridScreen.style.display = "none";
+      } else {
+        shell.classList.add("is-collection-view");
+        gallery.style.display = "none";
+        info.style.display = "none";
+        gridScreen.style.display = "block";
+      }
     }
 
     function setDetailsState(open) {
@@ -448,9 +446,7 @@
       filtered = [...products];
       idx = 0;
       document.getElementById("lightbox-modal").classList.remove("open");
-      document.getElementById("collection-screen").style.display = "none";
-      document.getElementById("product-screen").style.display = "block";
-      document.getElementById("app-main").classList.remove("grid-mode");
+      setProductViewVisible(true);
       setDetailsState(false);
       renderProduct();
       isRestoringHistory = false;
@@ -466,9 +462,7 @@
       if (snap.view === "grid") {
         drawCollectionGrid(curCol);
       } else {
-        document.getElementById("collection-screen").style.display = "none";
-        document.getElementById("product-screen").style.display = "block";
-        document.getElementById("app-main").classList.remove("grid-mode");
+        setProductViewVisible(true);
         renderProduct();
         if (typeof snap.photoIdx === "number") setActivePhoto(snap.photoIdx);
         setDetailsState(snap.view === "detail");
@@ -531,13 +525,10 @@
       filtered.forEach((item, i) => {
         const card = document.createElement("div");
         card.className = "grid-card";
-        card.innerHTML = `<div class="grid-card-img"><img alt=""></div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">${item.price}</div>`;
-        setImgSrc(card.querySelector("img"), item.images[0]);
+        card.innerHTML = `<div class="grid-card-img"><img src="${item.images[0]}" alt=""></div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">${item.price}</div>`;
         card.onclick = () => {
           idx = i;
-          document.getElementById("collection-screen").style.display = "none";
-          document.getElementById("product-screen").style.display = "block";
-          document.getElementById("app-main").classList.remove("grid-mode");
+          setProductViewVisible(true);
           setDetailsState(false);
           renderProduct();
           pushNavState();
@@ -545,9 +536,7 @@
         };
         grid.appendChild(card);
       });
-      document.getElementById("product-screen").style.display = "none";
-      document.getElementById("collection-screen").style.display = "block";
-      document.getElementById("app-main").classList.add("grid-mode");
+      setProductViewVisible(false);
       renderCollections();
     }
 
@@ -561,9 +550,7 @@
       curCol = "Все работы";
       filtered = [...products];
       idx = 0;
-      document.getElementById("collection-screen").style.display = "none";
-      document.getElementById("product-screen").style.display = "block";
-      document.getElementById("app-main").classList.remove("grid-mode");
+      setProductViewVisible(true);
       setDetailsState(false);
       renderProduct();
       pushNavState();
@@ -574,7 +561,7 @@
       const p = filtered[idx];
       if (!p || !p.images[photoIndex]) return;
       currentPhotoIdx = photoIndex;
-      setImgSrc(document.getElementById("main-image"), p.images[photoIndex]);
+      document.getElementById("main-image").src = p.images[photoIndex];
       Array.from(document.getElementById("thumbnails").children).forEach((el, k) => {
         el.className = "thumb-btn" + (k === photoIndex ? " active" : "");
       });
@@ -598,10 +585,7 @@
         const b = document.createElement("button");
         b.type = "button";
         b.className = "thumb-btn";
-        const thumbImg = document.createElement("img");
-        thumbImg.alt = "";
-        setImgSrc(thumbImg, src);
-        b.appendChild(thumbImg);
+        b.innerHTML = `<img src="${src}" alt="">`;
         b.onclick = () => setActivePhoto(i);
         thumbs.appendChild(b);
       });
@@ -665,7 +649,7 @@
     function updateLightboxView() {
       const p = filtered[idx];
       if (!p) return;
-      setImgSrc(document.getElementById("lightbox-img"), p.images[currentPhotoIdx]);
+      document.getElementById("lightbox-img").src = p.images[currentPhotoIdx];
       document.getElementById("lb-counter").textContent = `${currentPhotoIdx + 1} / ${p.images.length}`;
       const showNav = p.images.length > 1 ? "flex" : "none";
       document.getElementById("lb-prev-btn").style.display = showNav;
