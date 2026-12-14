@@ -158,6 +158,46 @@
     .col-btn:hover { background: rgba(255, 255, 255, 0.82); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
     .col-btn.active { background: rgba(74, 50, 36, 0.85); color: #FCFBF9; border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 6px 18px rgba(74, 50, 36, 0.22); }
 
+    /* === ДВУХКОЛОНОЧНАЯ РАСКЛАДКА ТОЛЬКО ДЛЯ КОМПЬЮТЕРА === */
+    @media (min-width: 900px) {
+      header,
+      main {
+        max-width: 1060px;
+        padding-left: 32px;
+        padding-right: 32px;
+      }
+      #product-screen {
+        display: grid;
+        grid-template-columns: minmax(0, 560px) minmax(0, 1fr);
+        grid-template-rows: auto 1fr;
+        column-gap: 44px;
+        align-items: start;
+      }
+      .gallery-row {
+        grid-column: 1;
+        grid-row: 1 / span 2;
+      }
+      .product-info {
+        grid-column: 2;
+        grid-row: 1;
+        margin-top: 0;
+      }
+      .collections-sec {
+        grid-column: 2;
+        grid-row: 2;
+        margin-top: 38px;
+      }
+      #product-screen.is-collection-view {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-rows: auto auto;
+      }
+      #product-screen.is-collection-view .collections-sec {
+        grid-column: 1;
+        grid-row: 2;
+        margin-top: 44px;
+      }
+    }
+
     footer { margin-top: 64px; padding: 28px 16px 36px; border-top: 1px solid rgba(44,34,30,0.08); text-align: center; font-size: 12px; color: var(--muted); }
     footer p { max-width: 540px; margin: 0 auto 6px; }
     .footer-brand { font-weight: 500; color: var(--text); }
@@ -212,49 +252,51 @@
     </a>
   </header>
   <main id="app-main">
-    <div id="product-screen">
-      <div class="gallery-row">
-        <div class="main-img-wrap" onclick="openLightbox()">
-          <img id="main-image" src="" alt="" />
-          <div class="zoom-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
-        </div>
-        <div id="thumbnails" class="thumbs-col"></div>
-      </div>
-
-      <div id="product-info-anchor" class="product-info">
-        <h2 id="product-title" class="product-title"></h2>
-        <div class="product-collection-line">Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection)"></span></div>
-        <div id="product-price" class="product-price"></div>
-
-        <div class="actions">
-          <button type="button" id="details-btn" class="btn btn-primary" onclick="showDetailView(event)">Детальнее</button>
-          <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
-          <button type="button" class="btn btn-outline" onclick="nextProduct(event)">Хочу ещё...</button>
-        </div>
-
-        <div id="detail-drawer" class="detail-drawer">
-          <div class="detail-sections">
-            <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
-            <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
-            <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
+    <div id="layout-shell">
+      <div id="product-screen">
+        <div class="gallery-row">
+          <div class="main-img-wrap" onclick="openLightbox()">
+            <img id="main-image" src="" alt="" />
+            <div class="zoom-badge"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg></div>
           </div>
-          <span class="back-link" onclick="showSummaryView(event)">Свернуть описание</span>
+          <div id="thumbnails" class="thumbs-col"></div>
         </div>
+
+        <div id="product-info-anchor" class="product-info">
+          <h2 id="product-title" class="product-title"></h2>
+          <div class="product-collection-line">Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection)"></span></div>
+          <div id="product-price" class="product-price"></div>
+
+          <div class="actions">
+            <button type="button" id="details-btn" class="btn btn-primary" onclick="showDetailView(event)">Детальнее</button>
+            <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
+            <button type="button" class="btn btn-outline" onclick="nextProduct(event)">Хочу ещё...</button>
+          </div>
+
+          <div id="detail-drawer" class="detail-drawer">
+            <div class="detail-sections">
+              <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
+              <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
+              <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
+            </div>
+            <span class="back-link" onclick="showSummaryView(event)">Свернуть описание</span>
+          </div>
+        </div>
+
+        <div id="collection-screen" style="display: none;">
+          <div class="col-grid-header">
+            <h2 id="grid-col-title" class="col-grid-title"></h2>
+            <span class="back-link" style="margin-top:0;" onclick="resetToAll()">← Все работы</span>
+          </div>
+          <div id="collection-grid" class="col-grid"></div>
+        </div>
+
+        <section class="collections-sec">
+          <h3>Коллекции</h3>
+          <div id="collections-list" class="collections-list"></div>
+        </section>
       </div>
     </div>
-
-    <div id="collection-screen" style="display: none;">
-      <div class="col-grid-header">
-        <h2 id="grid-col-title" class="col-grid-title"></h2>
-        <span class="back-link" style="margin-top:0;" onclick="resetToAll()">← Все работы</span>
-      </div>
-      <div id="collection-grid" class="col-grid"></div>
-    </div>
-
-    <section class="collections-sec">
-      <h3>Коллекции</h3>
-      <div id="collections-list" class="collections-list"></div>
-    </section>
   </main>
 
   <footer>
@@ -334,6 +376,24 @@
     let isRestoringHistory = false;
     let guardCycle = 0;
 
+    function setProductViewVisible(showProduct) {
+      const shell = document.getElementById("product-screen");
+      const gallery = shell.querySelector(".gallery-row");
+      const info = document.getElementById("product-info-anchor");
+      const gridScreen = document.getElementById("collection-screen");
+      if (showProduct) {
+        shell.classList.remove("is-collection-view");
+        gallery.style.display = "flex";
+        info.style.display = "block";
+        gridScreen.style.display = "none";
+      } else {
+        shell.classList.add("is-collection-view");
+        gallery.style.display = "none";
+        info.style.display = "none";
+        gridScreen.style.display = "block";
+      }
+    }
+
     function setDetailsState(open) {
       isDetailsOpen = open;
       const drawer = document.getElementById("detail-drawer");
@@ -386,8 +446,7 @@
       filtered = [...products];
       idx = 0;
       document.getElementById("lightbox-modal").classList.remove("open");
-      document.getElementById("collection-screen").style.display = "none";
-      document.getElementById("product-screen").style.display = "block";
+      setProductViewVisible(true);
       setDetailsState(false);
       renderProduct();
       isRestoringHistory = false;
@@ -403,8 +462,7 @@
       if (snap.view === "grid") {
         drawCollectionGrid(curCol);
       } else {
-        document.getElementById("collection-screen").style.display = "none";
-        document.getElementById("product-screen").style.display = "block";
+        setProductViewVisible(true);
         renderProduct();
         if (typeof snap.photoIdx === "number") setActivePhoto(snap.photoIdx);
         setDetailsState(snap.view === "detail");
@@ -470,8 +528,7 @@
         card.innerHTML = `<div class="grid-card-img"><img src="${item.images[0]}" alt=""></div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">${item.price}</div>`;
         card.onclick = () => {
           idx = i;
-          document.getElementById("collection-screen").style.display = "none";
-          document.getElementById("product-screen").style.display = "block";
+          setProductViewVisible(true);
           setDetailsState(false);
           renderProduct();
           pushNavState();
@@ -479,8 +536,7 @@
         };
         grid.appendChild(card);
       });
-      document.getElementById("product-screen").style.display = "none";
-      document.getElementById("collection-screen").style.display = "block";
+      setProductViewVisible(false);
       renderCollections();
     }
 
@@ -494,8 +550,7 @@
       curCol = "Все работы";
       filtered = [...products];
       idx = 0;
-      document.getElementById("collection-screen").style.display = "none";
-      document.getElementById("product-screen").style.display = "block";
+      setProductViewVisible(true);
       setDetailsState(false);
       renderProduct();
       pushNavState();
