@@ -3,6 +3,9 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
   <title>Driftwood Studio — Авторские предметы интерьера из дерева</title>
   <style>
     :root {
@@ -40,6 +43,7 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
+      align-items: stretch;
       background:
         radial-gradient(circle at 18% 12%, var(--bg-glow-1), transparent 46%),
         radial-gradient(circle at 82% 76%, var(--bg-glow-2), transparent 48%),
@@ -54,14 +58,14 @@
       100% { background-color: #f5f2ed; }
     }
 
-    /* Шапка сайта */
-    header#app-header,
-    .site-header {
+    /* Шапка сайта: всегда прижата к левому верхнему углу */
+    header#app-header {
       width: 100%;
       max-width: none;
       margin: 0;
       padding: 36px var(--side-pad) 26px;
       display: flex;
+      flex-direction: row;
       align-items: flex-start;
       justify-content: space-between;
       gap: 24px;
@@ -150,14 +154,16 @@
       background: #35302a;
     }
 
-    /* Основной контейнер */
+    /* Основной контейнер на всю ширину экрана */
     main#app-main {
       width: 100%;
+      max-width: none;
+      margin: 0;
       flex: 1;
       padding: 0 var(--side-pad) 48px;
     }
 
-    /* Первый экран: компьютер (3 в ряд) */
+    /* Первый экран: компьютер (3 колонки в ряд) */
     .hero-desktop {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -201,7 +207,7 @@
       letter-spacing: 0.01em;
     }
 
-    /* Первый экран: телефон (1 крупное со стрелками и свайпом) */
+    /* Первый экран: телефон */
     .hero-mobile {
       display: none;
     }
@@ -305,7 +311,7 @@
       color: var(--text-muted);
     }
 
-    /* Карточка изделия: на мониторе заглавное фото в первой колонке 1/3 (как на первом экране), справа вся информация */
+    /* Карточка изделия: заглавное фото точно в сетке 1/3 слева (как левый кадр первого экрана), вся информация справа */
     .product-section {
       display: none;
       width: 100%;
@@ -313,7 +319,7 @@
 
     .product-layout {
       display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      grid-template-columns: calc((100% - 40px) / 3) minmax(0, 1fr);
       column-gap: 44px;
       row-gap: 24px;
       align-items: start;
@@ -518,49 +524,18 @@
       gap: 14px;
     }
 
-    /* Режимы отображения */
+    /* Переключение экранов */
     body.is-home .hero-desktop { display: grid; }
+    body.is-home .collection-section { display: none; }
+    body.is-home .product-section { display: none; }
+
     body.is-collection .hero-desktop { display: none; }
     body.is-collection .collection-section { display: block; }
+    body.is-collection .product-section { display: none; }
+
     body.is-product .hero-desktop { display: none; }
+    body.is-product .collection-section { display: none; }
     body.is-product .product-section { display: block; }
-
-    /* Гарантированное закрепление шапки в левом верхнем углу на мониторе на всех экранах */
-    @media (min-width: 769px) {
-      header#app-header,
-      .site-header,
-      body.is-home header#app-header,
-      body.is-collection header#app-header,
-      body.is-product header#app-header,
-      header#app-header.is-wide {
-        width: 100% !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 36px 32px 26px !important;
-        display: flex !important;
-        align-items: flex-start !important;
-        justify-content: space-between !important;
-      }
-
-      main#app-main,
-      body.is-home main#app-main,
-      body.is-collection main#app-main,
-      body.is-product main#app-main,
-      main#app-main.is-wide {
-        width: 100% !important;
-        max-width: none !important;
-        margin: 0 !important;
-        padding: 0 32px 48px !important;
-      }
-
-      .collection-grid,
-      #collection-grid.is-wide-grid {
-        display: grid !important;
-        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
-        column-gap: 20px !important;
-        row-gap: 34px !important;
-      }
-    }
 
     /* Мобильная версия */
     @media (max-width: 768px) {
@@ -568,8 +543,7 @@
         --side-pad: 18px;
       }
 
-      header#app-header,
-      .site-header {
+      header#app-header {
         flex-direction: column;
         align-items: flex-start;
         padding: 24px 18px 18px;
@@ -746,8 +720,8 @@
     }
   </style>
 </head>
-<body class="is-home">
-  <header id="app-header" class="site-header">
+<body class="is-home" data-build="v42">
+  <header id="app-header">
     <div class="brand-block">
       <a href="#home" id="brand-home-link" class="brand-title">Driftwood Studio</a>
       <p class="brand-subtitle">Авторские предметы интерьера из дерева</p>
@@ -869,7 +843,7 @@
         id: "light-2",
         collection: "light",
         title: "Солнечное затмение",
-        price: "22 000 ₽",
+        price: "16 800 ₽",
         images: ["halo1.jpg", "halo2.jpg", "halo3.jpg"],
         legend: "Отражённый свет мягко скользит по рельефу коры, оставляя силуэт в полутени.",
         materials: "Природное дерево, обжиг, матовое масло, тёплый светодиодный модуль",
@@ -940,18 +914,9 @@
     }
 
     function syncBodyModeClass() {
-      const isWide = viewMode === "home" || viewMode === "collection";
       document.body.classList.toggle("is-home", viewMode === "home");
       document.body.classList.toggle("is-collection", viewMode === "collection");
       document.body.classList.toggle("is-product", viewMode === "product");
-      document.body.classList.toggle("is-wide", isWide);
-
-      const header = document.getElementById("app-header");
-      const main = document.getElementById("app-main");
-      const grid = document.getElementById("collection-grid");
-      if (header) header.classList.toggle("is-wide", isWide);
-      if (main) main.classList.toggle("is-wide", isWide);
-      if (grid) grid.classList.toggle("is-wide-grid", viewMode === "collection");
     }
 
     function renderTopNav() {
@@ -961,7 +926,7 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "glass-btn";
-        if (viewMode === "collection" && activeCollectionId === col.id) {
+        if ((viewMode === "collection" || viewMode === "product") && activeCollectionId === col.id) {
           btn.classList.add("is-active");
         }
         btn.textContent = col.title;
