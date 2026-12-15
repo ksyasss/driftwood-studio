@@ -14,10 +14,24 @@
       --bg-glow-2: rgba(198, 206, 196, 0.32);
       --text-main: #23201c;
       --text-muted: #6c655c;
+      --wood-brown: #4f3a29;
+      --wood-brown-hover: #3f2d1f;
+      --wood-brown-rgb: 79, 58, 41;
       --line: rgba(35, 32, 28, 0.14);
-      --glass-bg: rgba(255, 255, 255, 0.56);
-      --glass-border: rgba(255, 255, 255, 0.85);
-      --glass-shadow: 0 8px 24px rgba(35, 32, 28, 0.06);
+      --glass-bg: linear-gradient(180deg, rgba(255, 252, 247, 0.62) 0%, rgba(235, 224, 210, 0.42) 100%);
+      --glass-bg-hover: linear-gradient(180deg, rgba(255, 253, 250, 0.80) 0%, rgba(238, 227, 212, 0.60) 100%);
+      --glass-active-bg: linear-gradient(180deg, rgba(94, 69, 49, 0.84) 0%, rgba(69, 49, 34, 0.90) 100%);
+      --glass-active-hover: linear-gradient(180deg, rgba(84, 61, 43, 0.92) 0%, rgba(60, 42, 29, 0.95) 100%);
+      --glass-border: rgba(255, 255, 255, 0.78);
+      --glass-active-border: rgba(255, 245, 232, 0.36);
+      --glass-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -1px 0 rgba(var(--wood-brown-rgb), 0.10),
+        0 8px 22px rgba(var(--wood-brown-rgb), 0.10);
+      --glass-active-shadow:
+        inset 0 1px 0 rgba(255, 246, 235, 0.32),
+        inset 0 -1px 0 rgba(40, 27, 17, 0.25),
+        0 10px 24px rgba(var(--wood-brown-rgb), 0.24);
       --radius-lg: 18px;
       --radius-md: 12px;
       --radius-pill: 999px;
@@ -58,7 +72,6 @@
       100% { background-color: #f5f2ed; }
     }
 
-    /* Шапка сайта: всегда прижата к левому верхнему углу */
     header#app-header {
       width: 100%;
       max-width: none;
@@ -107,11 +120,6 @@
       flex-wrap: nowrap;
     }
 
-    /* В карточке предмета кнопки коллекций переносятся в правую колонку и выравниваются по верхнему краю заглавного фото */
-    body.is-product .top-collections-nav {
-      display: none;
-    }
-
     .product-collections-nav {
       display: flex;
       align-items: center;
@@ -125,13 +133,14 @@
       appearance: none;
       border: 1px solid var(--glass-border);
       background: var(--glass-bg);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
+      backdrop-filter: blur(16px) saturate(145%);
+      -webkit-backdrop-filter: blur(16px) saturate(145%);
       box-shadow: var(--glass-shadow);
-      color: var(--text-main);
+      color: var(--wood-brown);
       border-radius: var(--radius-pill);
       padding: 10px 18px;
       font-size: 14px;
+      font-weight: 450;
       line-height: 1.2;
       cursor: pointer;
       text-decoration: none;
@@ -139,36 +148,37 @@
       align-items: center;
       justify-content: center;
       gap: 6px;
-      transition: background 0.2s ease, transform 0.15s ease, border-color 0.2s ease;
+      transition: background 0.22s ease, transform 0.15s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
       white-space: nowrap;
     }
 
     .glass-btn:hover {
-      background: rgba(255, 255, 255, 0.82);
-      border-color: rgba(35, 32, 28, 0.18);
+      background: var(--glass-bg-hover);
+      border-color: rgba(255, 255, 255, 0.92);
+      color: var(--wood-brown-hover);
     }
 
     .glass-btn:active {
       transform: scale(0.985);
     }
 
-    .glass-btn.is-active {
-      background: var(--text-main);
-      color: #faf8f5;
-      border-color: var(--text-main);
-    }
-
+    .glass-btn.is-active,
     .glass-btn.primary {
-      background: var(--text-main);
-      color: #faf8f5;
-      border-color: var(--text-main);
+      background: var(--glass-active-bg);
+      color: #f9f3eb;
+      border-color: var(--glass-active-border);
+      box-shadow: var(--glass-active-shadow);
+      backdrop-filter: blur(16px) saturate(150%);
+      -webkit-backdrop-filter: blur(16px) saturate(150%);
     }
 
+    .glass-btn.is-active:hover,
     .glass-btn.primary:hover {
-      background: #35302a;
+      background: var(--glass-active-hover);
+      color: #fffaf3;
+      border-color: rgba(255, 245, 232, 0.48);
     }
 
-    /* Основной контейнер на всю ширину экрана */
     main#app-main {
       width: 100%;
       max-width: none;
@@ -177,7 +187,6 @@
       padding: 0 var(--side-pad) 48px;
     }
 
-    /* Первый экран: компьютер (3 колонки в ряд) */
     .hero-desktop {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -221,12 +230,10 @@
       letter-spacing: 0.01em;
     }
 
-    /* Первый экран: телефон */
     .hero-mobile {
       display: none;
     }
 
-    /* Экран коллекции */
     .collection-section {
       display: none;
       width: 100%;
@@ -258,7 +265,7 @@
     }
 
     .back-link:hover {
-      color: var(--text-main);
+      color: var(--wood-brown);
     }
 
     .collection-grid {
@@ -325,7 +332,6 @@
       color: var(--text-muted);
     }
 
-    /* Карточка изделия: заглавное фото точно в сетке 1/3 слева (как левый кадр первого экрана), вся информация справа */
     .product-section {
       display: none;
       width: 100%;
@@ -395,7 +401,7 @@
     .thumb-btn:hover,
     .thumb-btn.is-active {
       opacity: 1;
-      border-color: var(--text-main);
+      border-color: var(--wood-brown);
     }
 
     .thumb-btn img {
@@ -486,7 +492,6 @@
       margin-bottom: 3px;
     }
 
-    /* Блок «Комплектация интерьеров» */
     .trade-block {
       margin-top: 40px;
       width: 100%;
@@ -507,7 +512,7 @@
     }
 
     .trade-trigger:hover {
-      color: var(--text-main);
+      color: var(--wood-brown);
     }
 
     .trade-panel {
@@ -540,7 +545,6 @@
       gap: 14px;
     }
 
-    /* Переключение экранов */
     body.is-home .hero-desktop { display: grid; }
     body.is-home .collection-section { display: none; }
     body.is-home .product-section { display: none; }
@@ -553,7 +557,16 @@
     body.is-product .collection-section { display: none; }
     body.is-product .product-section { display: block; }
 
-    /* Мобильная версия */
+    @media (min-width: 769px) {
+      body.is-product #top-collections-nav {
+        display: none !important;
+      }
+
+      body.is-product #product-collections-nav {
+        display: flex !important;
+      }
+    }
+
     @media (max-width: 768px) {
       :root {
         --side-pad: 18px;
@@ -576,9 +589,9 @@
         font-size: 14px;
       }
 
-      .top-collections-nav,
-      body.is-product .top-collections-nav {
-        display: flex;
+      #top-collections-nav,
+      body.is-product #top-collections-nav {
+        display: flex !important;
         width: 100%;
         padding-top: 2px;
         padding-left: 8px;
@@ -588,8 +601,9 @@
         gap: 8px;
       }
 
-      .product-collections-nav {
-        display: none;
+      #product-collections-nav,
+      body.is-product #product-collections-nav {
+        display: none !important;
       }
 
       .top-collections-nav::-webkit-scrollbar {
@@ -633,11 +647,11 @@
         width: 38px;
         height: 38px;
         border-radius: 50%;
-        border: 1px solid rgba(255, 255, 255, 0.8);
-        background: rgba(255, 255, 255, 0.56);
-        backdrop-filter: blur(8px);
-        -webkit-backdrop-filter: blur(8px);
-        color: var(--text-main);
+        border: 1px solid rgba(255, 255, 255, 0.82);
+        background: rgba(248, 242, 234, 0.62);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        color: var(--wood-brown);
         font-size: 20px;
         line-height: 1;
         display: flex;
@@ -669,7 +683,6 @@
       }
     }
 
-    /* Полноэкранный просмотр фото */
     .lightbox {
       position: fixed;
       inset: 0;
@@ -706,7 +719,6 @@
       cursor: pointer;
     }
 
-    /* Подвал */
     footer.site-footer {
       width: 100%;
       padding: 26px var(--side-pad) 34px;
@@ -742,7 +754,7 @@
     }
   </style>
 </head>
-<body class="is-home" data-build="v43">
+<body class="is-home" data-build="v44">
   <header id="app-header">
     <div class="brand-block">
       <a href="#home" id="brand-home-link" class="brand-title">Driftwood Studio</a>
@@ -752,10 +764,8 @@
   </header>
 
   <main id="app-main">
-    <!-- Первый экран: монитор -->
     <section id="hero-desktop" class="hero-desktop" aria-label="Избранные работы"></section>
 
-    <!-- Первый экран: телефон -->
     <section id="hero-mobile" class="hero-mobile" aria-label="Избранные работы">
       <div id="hero-mob-frame" class="hero-mob-frame">
         <img id="hero-mob-img" src="" alt="" />
@@ -765,7 +775,6 @@
       <p id="hero-mob-caption" class="hero-caption"></p>
     </section>
 
-    <!-- Экран коллекции -->
     <section id="collection-section" class="collection-section">
       <div class="collection-header">
         <h2 id="collection-title" class="collection-title"></h2>
@@ -774,7 +783,6 @@
       <div id="collection-grid" class="collection-grid"></div>
     </section>
 
-    <!-- Карточка изделия -->
     <section id="product-section" class="product-section">
       <div class="product-layout">
         <div class="product-media-col">
@@ -817,7 +825,6 @@
       </div>
     </section>
 
-    <!-- Комплектация интерьеров -->
     <div class="trade-block">
       <button type="button" id="trade-trigger-btn" class="trade-trigger">Комплектация интерьеров</button>
       <div id="trade-panel" class="trade-panel">
@@ -961,8 +968,17 @@
     }
 
     function renderTopNav() {
-      fillCollectionsNav(document.getElementById("top-collections-nav"));
-      fillCollectionsNav(document.getElementById("product-collections-nav"));
+      const topNav = document.getElementById("top-collections-nav");
+      const productNav = document.getElementById("product-collections-nav");
+      const isDesktop = window.innerWidth >= 769;
+
+      if (viewMode === "product" && isDesktop) {
+        if (topNav) topNav.innerHTML = "";
+        fillCollectionsNav(productNav);
+      } else {
+        if (productNav) productNav.innerHTML = "";
+        fillCollectionsNav(topNav);
+      }
     }
 
     function renderHero() {
@@ -1102,6 +1118,8 @@
       renderTopNav();
       if (shouldPush) pushState();
     }
+
+    window.addEventListener("resize", renderTopNav);
 
     document.getElementById("brand-home-link").addEventListener("click", (e) => {
       e.preventDefault();
