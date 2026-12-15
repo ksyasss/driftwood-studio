@@ -258,6 +258,63 @@
     .col-btn:hover { background: rgba(255, 255, 255, 0.85); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
     .col-btn.active { background: rgba(74, 50, 36, 0.85); color: #FCFBF9; border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 6px 18px rgba(74, 50, 36, 0.22); }
 
+    .trade-sec { margin-top: 28px; text-align: left; }
+    .trade-trigger {
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
+      font-size: 13.5px;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      cursor: pointer;
+      transition: color 0.2s ease;
+    }
+    .trade-trigger:hover { color: var(--text); }
+    .trade-panel {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.32s ease, opacity 0.26s ease, margin-top 0.32s ease;
+      margin-top: 0;
+    }
+    .trade-panel.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+      margin-top: 14px;
+    }
+    .trade-panel-inner { overflow: hidden; }
+    .trade-card {
+      padding: 18px 20px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.56);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 16px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+    }
+    .trade-card h4 {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: 500;
+      color: var(--text);
+      margin-bottom: 8px;
+    }
+    .trade-card p {
+      font-size: 14px;
+      line-height: 1.58;
+      color: var(--text);
+    }
+    .trade-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+    }
+    .trade-actions .back-link { margin-top: 0; }
+
     footer {
       margin-top: 64px;
       padding: 28px 16px 36px;
@@ -438,6 +495,22 @@
       <h3>Коллекции</h3>
       <div id="collections-list" class="collections-list"></div>
     </section>
+
+    <section class="trade-sec">
+      <button type="button" id="trade-toggle-btn" class="trade-trigger" onclick="toggleTradePanel(true)">Комплектация интерьеров</button>
+      <div id="trade-panel" class="trade-panel" aria-hidden="true">
+        <div class="trade-panel-inner">
+          <div class="trade-card">
+            <h4>Комплектация интерьеров</h4>
+            <p>Подбираем пары и малые серии светильников и скульптур из дерева под частные интерьеры, кофейни и бутик-отели. Адаптируем высоту, оттенок обжига, длину шнура и тип подключения (под розетку или скрытый вывод в стене). Пришлите фото пространства или размеры — покажем подходящие заготовки из мастерской.</p>
+            <div class="trade-actions">
+              <a id="trade-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить проект в Telegram</a>
+              <span class="back-link" onclick="toggleTradePanel(true)">Свернуть</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
@@ -537,11 +610,16 @@
     let idx = 0;
     let currentPhotoIdx = 0;
     let detailOpen = false;
+    let tradeOpen = false;
     let lightboxOpen = false;
     let needRearm = false;
     let barrierSeq = 0;
 
     document.getElementById("footer-tg").href = TG_URL + TG;
+    const tradeMsg = encodeURIComponent(
+      "Здравствуйте! Интересует комплектация интерьера от Driftwood Studio. Город: ___. Количество предметов: ___. Желаемые размеры и сроки: ___."
+    );
+    document.getElementById("trade-tg-btn").href = TG_URL + TG + "?text=" + tradeMsg;
 
     function snapshotState() {
       return {
@@ -550,6 +628,7 @@
         idx,
         currentPhotoIdx,
         detailOpen,
+        tradeOpen,
         lightboxOpen,
         view: document.getElementById("collection-screen").style.display === "block" ? "grid" : "product"
       };
@@ -605,9 +684,28 @@
       }
     }
 
+    function applyTradeUI() {
+      const panel = document.getElementById("trade-panel");
+      if (tradeOpen) {
+        panel.classList.add("open");
+        panel.setAttribute("aria-hidden", "false");
+      } else {
+        panel.classList.remove("open");
+        panel.setAttribute("aria-hidden", "true");
+      }
+    }
+
     function keepScrollPosition(savedY) {
       window.scrollTo(0, savedY);
       requestAnimationFrame(() => window.scrollTo(0, savedY));
+    }
+
+    function toggleTradePanel(push = false) {
+      const savedY = window.scrollY;
+      tradeOpen = !tradeOpen;
+      applyTradeUI();
+      keepScrollPosition(savedY);
+      if (push) pushNavState();
     }
 
     function renderCollections() {
@@ -662,10 +760,12 @@
       filtered = products.filter((p) => p.collection === curCol);
       idx = 0;
       detailOpen = false;
+      tradeOpen = false;
       lightboxOpen = false;
       document.getElementById("lightbox-modal").classList.remove("open");
       document.getElementById("collection-screen").style.display = "none";
       document.getElementById("product-screen").style.display = "block";
+      applyTradeUI();
       renderProduct();
       if (push) pushNavState();
     }
@@ -815,7 +915,9 @@
       filtered = products.filter((p) => p.collection === curCol);
       idx = typeof st.idx === "number" && filtered[st.idx] ? st.idx : 0;
       detailOpen = Boolean(st.detailOpen);
+      tradeOpen = Boolean(st.tradeOpen);
       lightboxOpen = Boolean(st.lightboxOpen);
+      applyTradeUI();
 
       if (st.view === "grid") {
         openCollectionGrid(curCol, false);
