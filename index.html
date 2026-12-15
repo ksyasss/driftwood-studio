@@ -97,10 +97,13 @@
       body.is-home header,
       body.is-home main,
       body.is-collection header,
-      body.is-collection main {
-        max-width: none;
-        padding-left: var(--wide-pad);
-        padding-right: var(--wide-pad);
+      body.is-collection main,
+      header.is-wide,
+      main.is-wide {
+        width: 100% !important;
+        max-width: none !important;
+        padding-left: var(--wide-pad) !important;
+        padding-right: var(--wide-pad) !important;
       }
 
       body.is-home .collections-sec,
@@ -121,13 +124,15 @@
 
     .hero-desktop {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
+      width: 100%;
     }
 
     .hero-card {
       cursor: pointer;
       text-align: left;
+      min-width: 0;
     }
 
     .hero-card-img {
@@ -463,12 +468,17 @@
       color: var(--text);
     }
 
+    #collection-screen {
+      width: 100%;
+    }
+
     .col-grid-header {
       display: flex;
       align-items: baseline;
       justify-content: space-between;
       margin-bottom: 18px;
       gap: 12px;
+      width: 100%;
     }
 
     .col-grid-title {
@@ -479,36 +489,43 @@
 
     .col-grid {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 18px 14px;
+      width: 100%;
     }
 
     @media (min-width: 769px) {
-      body.is-collection .col-grid {
-        grid-template-columns: repeat(3, 1fr);
-        column-gap: 20px;
-        row-gap: 34px;
+      body.is-collection .col-grid,
+      #collection-grid.is-wide-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr)) !important;
+        column-gap: 20px !important;
+        row-gap: 34px !important;
+        width: 100% !important;
       }
 
-      body.is-collection .grid-card-img {
-        aspect-ratio: 4 / 4.3;
-        border-radius: 16px;
+      body.is-collection .grid-card-img,
+      #collection-grid.is-wide-grid .grid-card-img {
+        aspect-ratio: 4 / 4.3 !important;
+        border-radius: 16px !important;
       }
 
-      body.is-collection .grid-card-name {
-        font-size: 15px;
-        margin-top: 10px;
+      body.is-collection .grid-card-name,
+      #collection-grid.is-wide-grid .grid-card-name {
+        font-size: 15px !important;
+        margin-top: 10px !important;
       }
 
-      body.is-collection .grid-card-price {
-        font-size: 14px;
-        margin-top: 3px;
+      body.is-collection .grid-card-price,
+      #collection-grid.is-wide-grid .grid-card-price {
+        font-size: 14px !important;
+        margin-top: 3px !important;
       }
     }
 
     .grid-card {
       cursor: pointer;
       text-align: left;
+      min-width: 0;
     }
 
     .grid-card-img {
@@ -559,7 +576,7 @@
 
     @media (max-width: 540px) {
       .col-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 14px 10px;
       }
     }
@@ -868,14 +885,14 @@
   </style>
 </head>
 <body class="is-home">
-  <header>
+  <header id="app-header" class="is-wide">
     <a href="javascript:void(0)" onclick="resetToHome(); return false;">
       <h1>Driftwood Studio</h1>
       <p>Авторские предметы интерьера из дерева</p>
     </a>
   </header>
 
-  <main id="app-main">
+  <main id="app-main" class="is-wide">
     <section id="hero-screen" class="hero-screen">
       <div id="hero-desktop" class="hero-desktop"></div>
       <div class="hero-mobile">
@@ -942,7 +959,7 @@
         <h2 id="grid-col-title" class="col-grid-title"></h2>
         <button type="button" class="back-link" style="margin-top: 0;" onclick="resetToHome()">← На главную</button>
       </div>
-      <div id="collection-grid" class="col-grid"></div>
+      <div id="collection-grid" class="col-grid is-wide-grid"></div>
     </div>
 
     <section class="collections-sec">
@@ -1079,8 +1096,14 @@
       encodeURIComponent("Здравствуйте! Интересует комплектация интерьера изделиями Driftwood Studio. Город, количество предметов, желаемые размеры и сроки: ");
 
     function syncBodyModeClass() {
-      document.body.classList.toggle("is-home", viewMode === "home");
-      document.body.classList.toggle("is-collection", viewMode === "collection");
+      const isHome = viewMode === "home";
+      const isCollection = viewMode === "collection";
+      const isWide = isHome || isCollection;
+      document.body.classList.toggle("is-home", isHome);
+      document.body.classList.toggle("is-collection", isCollection);
+      document.getElementById("app-header").classList.toggle("is-wide", isWide);
+      document.getElementById("app-main").classList.toggle("is-wide", isWide);
+      document.getElementById("collection-grid").classList.toggle("is-wide-grid", isCollection);
     }
 
     function openHeroPick(pick) {
@@ -1510,6 +1533,7 @@
       if (Math.abs(diff) > 40) stepLightbox(diff < 0 ? 1 : -1);
     }, { passive: true });
 
+    syncBodyModeClass();
     renderHero();
     renderCollections();
     initHistoryBarrier();
