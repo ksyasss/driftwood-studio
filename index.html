@@ -50,6 +50,10 @@
       padding: 44px 20px 36px;
       text-align: left;
     }
+    body.is-home header {
+      max-width: 100%;
+      padding: 44px 28px 32px;
+    }
     header h1 {
       font-family: Georgia, serif;
       font-size: 44px;
@@ -73,6 +77,10 @@
       padding: 0 20px;
       flex: 1;
     }
+    body.is-home main {
+      max-width: 100%;
+      padding: 0 28px;
+    }
     .root-pulse {
       animation: rootRefresh 0.32s ease;
     }
@@ -81,97 +89,91 @@
       100% { opacity: 1; transform: translateY(0); }
     }
 
-    /* ПЕРВЫЙ ЭКРАН (ОБЛОЖКА) */
-    #home-screen {
-      width: 100vw;
-      position: relative;
-      left: 50%;
-      right: 50%;
-      margin-left: -50vw;
-      margin-right: -50vw;
-      padding: 0 28px;
-    }
-    .home-desktop-row {
+    .hero-desktop {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(3, minmax(0, 1fr));
       gap: 20px;
-      max-width: 1480px;
-      margin: 0 auto;
+      width: 100%;
     }
-    .home-tile {
+    .hero-card {
       cursor: pointer;
       text-align: left;
     }
-    .home-tile-img {
+    .hero-card-img {
       width: 100%;
-      aspect-ratio: 4/4.5;
+      aspect-ratio: 4 / 4.5;
       border-radius: 16px;
       overflow: hidden;
       background: var(--surface);
-      box-shadow: 0 6px 24px rgba(44, 34, 30, 0.06);
+      box-shadow: 0 8px 28px rgba(44, 34, 30, 0.07);
     }
-    .home-tile-img img {
+    .hero-card-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       transition: transform 0.35s ease;
     }
-    .home-tile:hover .home-tile-img img {
-      transform: scale(1.03);
+    .hero-card:hover .hero-card-img img {
+      transform: scale(1.025);
     }
-    .home-tile-col {
+    .hero-card-caption {
       font-family: Georgia, serif;
-      font-size: 17px;
-      font-weight: 500;
+      font-size: 16px;
       color: var(--text);
       margin-top: 10px;
     }
 
-    .home-mobile-slider {
+    .hero-mobile {
       display: none;
     }
-    .home-mobile-frame {
+    .hero-mob-frame {
       position: relative;
       width: 100%;
-      aspect-ratio: 4/4.5;
+      aspect-ratio: 4 / 4.5;
       border-radius: 16px;
       overflow: hidden;
       background: var(--surface);
-      box-shadow: 0 6px 24px rgba(44, 34, 30, 0.06);
+      box-shadow: 0 8px 24px rgba(44, 34, 30, 0.07);
       cursor: pointer;
+      user-select: none;
       touch-action: pan-y;
     }
-    .home-mobile-frame img {
+    .hero-mob-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
     }
-    .hero-arrow {
+    .hero-mob-arrow {
       position: absolute;
       top: 50%;
       transform: translateY(-50%);
-      width: 38px;
-      height: 38px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       background: rgba(255, 255, 255, 0.62);
-      backdrop-filter: blur(10px);
-      -webkit-backdrop-filter: blur(10px);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.88);
       color: var(--text);
-      font-size: 20px;
+      font-size: 22px;
       line-height: 1;
-      cursor: pointer;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 12px rgba(44, 34, 30, 0.12);
-      z-index: 3;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(44, 34, 30, 0.14);
+      z-index: 2;
     }
-    .hero-arrow:active { transform: translateY(-50%) scale(0.95); }
-    .hero-prev { left: 10px; }
-    .hero-next { right: 10px; }
+    .hero-mob-arrow.prev { left: 12px; }
+    .hero-mob-arrow.next { right: 12px; }
+
+    .below-hero-wrap {
+      width: 100%;
+      max-width: 600px;
+      margin: 0 auto;
+    }
 
     .gallery-row { display: flex; gap: 14px; align-items: flex-start; }
     .main-img-wrap {
@@ -350,35 +352,23 @@
     .col-btn:hover { background: rgba(255, 255, 255, 0.85); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
     .col-btn.active { background: rgba(74, 50, 36, 0.85); color: #FCFBF9; border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 6px 18px rgba(74, 50, 36, 0.22); }
 
-    .trade-sec { margin-top: 22px; text-align: left; }
+    .trade-sec { margin-top: 24px; text-align: left; }
     .trade-trigger {
       background: none;
       border: none;
       padding: 0;
-      font: inherit;
+      font-family: inherit;
       font-size: 13.5px;
       color: var(--muted);
       text-decoration: underline;
-      text-underline-offset: 4px;
+      text-underline-offset: 3px;
       cursor: pointer;
-      transition: color 0.2s;
+      transition: color 0.2s ease;
     }
     .trade-trigger:hover { color: var(--text); }
-    .trade-panel {
-      display: grid;
-      grid-template-rows: 0fr;
-      opacity: 0;
-      transition: grid-template-rows 0.32s ease, opacity 0.26s ease, margin-top 0.32s ease;
-      margin-top: 0;
-    }
-    .trade-panel.open {
-      grid-template-rows: 1fr;
-      opacity: 1;
-      margin-top: 14px;
-    }
-    .trade-panel-inner { overflow: hidden; }
     .trade-card {
-      padding: 18px 20px;
+      margin-top: 14px;
+      padding: 20px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.56);
       backdrop-filter: blur(12px) saturate(140%);
@@ -386,8 +376,25 @@
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 6px 20px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
-    .trade-card p { font-size: 14px; line-height: 1.55; color: var(--text); }
-    .trade-actions { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; margin-top: 14px; }
+    .trade-card-title {
+      font-family: Georgia, serif;
+      font-size: 19px;
+      font-weight: 500;
+      margin-bottom: 8px;
+    }
+    .trade-card-text {
+      font-size: 14px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .trade-actions {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-top: 16px;
+    }
+    .trade-actions .back-link { margin-top: 0; }
 
     footer {
       margin-top: 64px;
@@ -429,19 +436,12 @@
     }
 
     @media (max-width: 768px) {
+      .hero-desktop { display: none; }
+      .hero-mobile { display: block; }
+      body.is-home header { padding: 28px 20px 24px; }
+      body.is-home main { padding: 0 20px; }
       .f-line { display: block; }
       .f-sep { display: none; }
-      #home-screen {
-        width: 100%;
-        position: static;
-        left: auto;
-        right: auto;
-        margin-left: 0;
-        margin-right: 0;
-        padding: 0;
-      }
-      .home-desktop-row { display: none; }
-      .home-mobile-slider { display: block; }
     }
     @media (max-width: 540px) {
       header { padding: 28px 20px 24px; }
@@ -516,9 +516,9 @@
     }
   </style>
 </head>
-<body>
+<body class="is-home">
   <header>
-    <a href="javascript:void(0)" onclick="resetToAll(true); return false;">
+    <a href="javascript:void(0)" onclick="openHomeScreen(true); return false;">
       <h1>Driftwood Studio</h1>
       <p>Авторские предметы интерьера из дерева</p>
     </a>
@@ -526,87 +526,90 @@
 
   <main id="app-main">
     <section id="home-screen">
-      <div id="home-desktop-row" class="home-desktop-row"></div>
-      <div id="home-mobile-slider" class="home-mobile-slider">
-        <div id="home-mobile-frame" class="home-mobile-frame" onclick="openCurrentHeroItem()">
-          <button type="button" class="hero-arrow hero-prev" aria-label="Предыдущее фото" onclick="event.stopPropagation(); stepHeroMobile(-1)">‹</button>
-          <img id="home-mobile-img" src="" alt="" />
-          <button type="button" class="hero-arrow hero-next" aria-label="Следующее фото" onclick="event.stopPropagation(); stepHeroMobile(1)">›</button>
+      <div id="hero-desktop" class="hero-desktop"></div>
+      <div class="hero-mobile">
+        <div id="hero-mob-frame" class="hero-mob-frame" onclick="openCurrentHeroItem()">
+          <img id="hero-mob-img" src="" alt="" />
+          <button type="button" class="hero-mob-arrow prev" aria-label="Предыдущее фото" onclick="event.stopPropagation(); stepHeroMobile(-1);">‹</button>
+          <button type="button" class="hero-mob-arrow next" aria-label="Следующее фото" onclick="event.stopPropagation(); stepHeroMobile(1);">›</button>
         </div>
-        <div id="home-mobile-col" class="home-tile-col"></div>
+        <div id="hero-mob-caption" class="hero-card-caption"></div>
       </div>
     </section>
 
-    <div id="product-screen" style="display: none;">
-      <div class="gallery-row">
-        <div id="main-img-wrap" class="main-img-wrap" onclick="openLightbox(true)">
-          <img id="main-image" src="" alt="" />
-          <div id="empty-slot-box" class="empty-slot-placeholder" style="display: none;">
-            <strong id="empty-slot-label"></strong>
-            <span>Фото и описание скоро появятся</span>
+    <div class="below-hero-wrap">
+      <div id="product-screen" style="display: none;">
+        <div class="gallery-row">
+          <div id="main-img-wrap" class="main-img-wrap" onclick="openLightbox(true)">
+            <img id="main-image" src="" alt="" />
+            <div id="empty-slot-box" class="empty-slot-placeholder" style="display: none;">
+              <strong id="empty-slot-label"></strong>
+              <span>Фото и описание скоро появятся</span>
+            </div>
+            <div id="zoom-badge" class="zoom-badge">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+            </div>
           </div>
-          <div id="zoom-badge" class="zoom-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
+          <div id="thumbnails" class="thumbs-col"></div>
+        </div>
+
+        <div class="product-info">
+          <h2 id="product-title" class="product-title"></h2>
+          <div class="product-collection-line">
+            Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection, true)"></span>
+          </div>
+          <div id="product-price" class="product-price"></div>
+          <div class="actions">
+            <button type="button" id="detail-toggle-btn" class="btn btn-primary" onclick="showDetailView(true)">Детальнее</button>
+            <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
+            <button type="button" class="btn btn-outline" onclick="nextProduct(true)">Хочу ещё...</button>
+          </div>
+
+          <div id="detail-panel" class="detail-panel" aria-hidden="true">
+            <div class="detail-panel-inner">
+              <div class="detail-sections">
+                <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
+                <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
+                <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
+              </div>
+              <span class="back-link" onclick="showSummaryView(true)">Свернуть описание</span>
+            </div>
           </div>
         </div>
-        <div id="thumbnails" class="thumbs-col"></div>
       </div>
 
-      <div class="product-info">
-        <h2 id="product-title" class="product-title"></h2>
-        <div class="product-collection-line">
-          Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection, true)"></span>
+      <div id="collection-screen" style="display: none;">
+        <div class="col-grid-header">
+          <h2 id="grid-col-title" class="col-grid-title"></h2>
+          <span class="back-link" style="margin-top:0;" onclick="openHomeScreen(true)">← На главную</span>
         </div>
-        <div id="product-price" class="product-price"></div>
-        <div class="actions">
-          <button type="button" id="detail-toggle-btn" class="btn btn-primary" onclick="showDetailView(true)">Детальнее</button>
-          <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
-          <button type="button" class="btn btn-outline" onclick="nextProduct(true)">Хочу ещё...</button>
-        </div>
+        <div id="collection-grid" class="col-grid"></div>
+      </div>
 
-        <div id="detail-panel" class="detail-panel" aria-hidden="true">
+      <section class="collections-sec">
+        <h3>Коллекции</h3>
+        <div id="collections-list" class="collections-list"></div>
+      </section>
+
+      <section class="trade-sec">
+        <button type="button" id="trade-trigger-btn" class="trade-trigger" onclick="toggleTradePanel(true)">Комплектация интерьеров</button>
+        <div id="trade-panel" class="detail-panel" aria-hidden="true">
           <div class="detail-panel-inner">
-            <div class="detail-sections">
-              <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
-              <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
-              <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
-            </div>
-            <span class="back-link" onclick="showSummaryView(true)">Свернуть описание</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="collection-screen" style="display: none;">
-      <div class="col-grid-header">
-        <h2 id="grid-col-title" class="col-grid-title"></h2>
-        <span class="back-link" style="margin-top:0;" onclick="resetToAll(true)">← На главную</span>
-      </div>
-      <div id="collection-grid" class="col-grid"></div>
-    </div>
-
-    <section class="collections-sec">
-      <h3>Коллекции</h3>
-      <div id="collections-list" class="collections-list"></div>
-    </section>
-
-    <section class="trade-sec">
-      <button type="button" id="trade-trigger-btn" class="trade-trigger" onclick="toggleTradePanel(true)">Комплектация интерьеров</button>
-      <div id="trade-panel" class="trade-panel" aria-hidden="true">
-        <div class="trade-panel-inner">
-          <div class="trade-card">
-            <p>Подбираем пары и малые серии светильников и скульптур из дерева под частные интерьеры, кофейни и бутик-отели. Адаптируем высоту, оттенок обжига, длину шнура и тип подключения (под розетку или скрытый вывод в стене). Пришлите фото пространства или размеры — покажем подходящие заготовки из мастерской.</p>
-            <div class="trade-actions">
-              <a id="trade-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить проект в Telegram</a>
-              <span class="back-link" style="margin-top:0;" onclick="toggleTradePanel(true)">Свернуть</span>
+            <div class="trade-card">
+              <h4 class="trade-card-title">Комплектация интерьеров</h4>
+              <p class="trade-card-text">Подбираем пары и малые серии светильников и скульптур из дерева под частные интерьеры, кофейни и бутик-отели. Адаптируем высоту, оттенок обжига, длину шнура и тип подключения (под розетку или скрытый вывод в стене). Пришлите фото пространства или размеры — покажем подходящие заготовки из мастерской.</p>
+              <div class="trade-actions">
+                <a id="trade-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить проект в Telegram</a>
+                <span class="back-link" onclick="closeTradePanel(true)">Свернуть</span>
+              </div>
             </div>
           </div>
         </div>
-      </div>
-    </section>
+      </section>
+    </div>
   </main>
 
   <footer>
@@ -701,95 +704,104 @@
       makeEmptySlot("Предметы интерьера", 6)
     ];
 
-    let activeView = "home";
-    let curCol = "Свет";
-    let filtered = products.filter((p) => p.collection === curCol);
+    let viewMode = "home";
+    let curCol = "";
+    let filtered = products.filter((p) => p.collection === "Свет");
     let idx = 0;
     let currentPhotoIdx = 0;
     let detailOpen = false;
     let tradeOpen = false;
     let lightboxOpen = false;
     let needRearm = false;
-    let barrierSeq = 0;
     let heroPicks = [];
-    let heroMobileIdx = 0;
+    let heroMobIdx = 0;
 
     document.getElementById("footer-tg").href = TG_URL + TG;
-    const tradeMsg = encodeURIComponent("Здравствуйте! Интересует комплектация интерьера изделиями Driftwood Studio. Город: , количество предметов: , желаемые размеры и сроки: ");
-    document.getElementById("trade-tg-btn").href = TG_URL + TG + "?text=" + tradeMsg;
+    document.getElementById("trade-tg-btn").href =
+      TG_URL + TG + "?text=" + encodeURIComponent(
+        "Здравствуйте! Интересует комплектация интерьера из Driftwood Studio. Город: , количество предметов: , желаемые размеры: , сроки: ."
+      );
 
     function pickHeroItems() {
       heroPicks = COLS.map((col) => {
         const colItems = products.filter((p) => p.collection === col);
-        const filledItems = colItems.filter((p) => !p.empty && p.images && p.images.length > 0);
-        const pool = filledItems.length > 0 ? filledItems : colItems;
+        const filled = colItems.filter((p) => !p.empty && p.images.length > 0);
+        const pool = filled.length ? filled : colItems;
         const chosen = pool[Math.floor(Math.random() * pool.length)];
         return {
           collection: col,
-          itemIndex: colItems.indexOf(chosen),
-          item: chosen
+          item: chosen,
+          indexInCol: colItems.indexOf(chosen)
         };
       });
-      heroMobileIdx = Math.floor(Math.random() * heroPicks.length);
+      heroMobIdx = Math.floor(Math.random() * heroPicks.length);
     }
 
-    function openHeroSelection(pick) {
-      if (!pick) return;
+    function openHeroPick(pick) {
+      if (!pick || !pick.item) return;
+      viewMode = "product";
       curCol = pick.collection;
       filtered = products.filter((p) => p.collection === curCol);
-      idx = pick.itemIndex >= 0 ? pick.itemIndex : 0;
-      activeView = "product";
+      idx = pick.indexInCol >= 0 ? pick.indexInCol : 0;
       detailOpen = false;
       lightboxOpen = false;
-      document.getElementById("home-screen").style.display = "none";
-      document.getElementById("collection-screen").style.display = "none";
-      document.getElementById("product-screen").style.display = "block";
+      syncScreenVisibility();
       renderProduct();
       pushNavState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function updateHeroMobileView() {
-      const pick = heroPicks[heroMobileIdx];
+    function renderHero() {
+      const desktopBox = document.getElementById("hero-desktop");
+      desktopBox.innerHTML = "";
+      heroPicks.forEach((pick) => {
+        const card = document.createElement("div");
+        card.className = "hero-card";
+        const src = pick.item.images[0] || "";
+        card.innerHTML = `<div class="hero-card-img"><img src="${src}" alt="${pick.collection}"></div><div class="hero-card-caption">${pick.collection}</div>`;
+        card.onclick = () => openHeroPick(pick);
+        desktopBox.appendChild(card);
+      });
+      updateHeroMobile();
+    }
+
+    function updateHeroMobile() {
+      const pick = heroPicks[heroMobIdx];
       if (!pick) return;
-      document.getElementById("home-mobile-img").src = pick.item.images[0] || "";
-      document.getElementById("home-mobile-img").alt = pick.collection;
-      document.getElementById("home-mobile-col").textContent = pick.collection;
+      const img = document.getElementById("hero-mob-img");
+      img.src = pick.item.images[0] || "";
+      img.alt = pick.collection;
+      document.getElementById("hero-mob-caption").textContent = pick.collection;
     }
 
     function stepHeroMobile(dir) {
       if (!heroPicks.length) return;
-      heroMobileIdx = (heroMobileIdx + dir + heroPicks.length) % heroPicks.length;
-      updateHeroMobileView();
+      heroMobIdx = (heroMobIdx + dir + heroPicks.length) % heroPicks.length;
+      updateHeroMobile();
     }
 
     function openCurrentHeroItem() {
-      openHeroSelection(heroPicks[heroMobileIdx]);
+      openHeroPick(heroPicks[heroMobIdx]);
     }
 
-    function renderHomeScreen() {
-      const row = document.getElementById("home-desktop-row");
-      row.innerHTML = "";
-      heroPicks.forEach((pick) => {
-        const tile = document.createElement("div");
-        tile.className = "home-tile";
-        tile.innerHTML = `<div class="home-tile-img"><img src="${pick.item.images[0] || ""}" alt="${pick.collection}"></div><div class="home-tile-col">${pick.collection}</div>`;
-        tile.onclick = () => openHeroSelection(pick);
-        row.appendChild(tile);
-      });
-      updateHeroMobileView();
-      renderCollections();
+    function syncScreenVisibility() {
+      document.body.classList.toggle("is-home", viewMode === "home");
+      document.getElementById("home-screen").style.display = viewMode === "home" ? "block" : "none";
+      document.getElementById("product-screen").style.display = viewMode === "product" ? "block" : "none";
+      document.getElementById("collection-screen").style.display = viewMode === "grid" ? "block" : "none";
     }
 
     function snapshotState() {
       return {
         dw: true,
+        viewMode,
         curCol,
         idx,
         currentPhotoIdx,
         detailOpen,
         tradeOpen,
         lightboxOpen,
-        view: activeView
+        heroMobIdx
       };
     }
 
@@ -801,7 +813,7 @@
 
     function initHistoryBarrier() {
       try {
-        history.replaceState({ dwRoot: true, seq: 0 }, "");
+        history.replaceState({ dwRoot: true }, "");
         history.pushState(snapshotState(), "");
       } catch (e) {}
     }
@@ -809,7 +821,6 @@
     function rearmRootBarrier() {
       if (!needRearm) return;
       needRearm = false;
-      barrierSeq += 1;
       try {
         history.pushState(snapshotState(), "");
       } catch (e) {}
@@ -867,10 +878,18 @@
       if (push) pushNavState();
     }
 
+    function closeTradePanel(push = false) {
+      const savedY = window.scrollY;
+      tradeOpen = false;
+      applyTradeUI();
+      keepScrollPosition(savedY);
+      if (push) pushNavState();
+    }
+
     function renderCollections() {
       const box = document.getElementById("collections-list");
       box.innerHTML = "";
-      const highlightedCol = activeView === "home" ? "" : curCol;
+      const highlightedCol = viewMode === "home" ? "" : curCol;
 
       COLS.forEach((c) => {
         const b = document.createElement("button");
@@ -883,7 +902,7 @@
     }
 
     function openCollectionGrid(c, push = false) {
-      activeView = "grid";
+      viewMode = "grid";
       curCol = c;
       filtered = products.filter((p) => p.collection === c);
       document.getElementById("grid-col-title").textContent = c;
@@ -898,35 +917,34 @@
           card.innerHTML = `<div class="grid-card-img"><img src="${item.images[0]}" alt=""></div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">${item.price}</div>`;
         }
         card.onclick = () => {
+          viewMode = "product";
           idx = i;
-          activeView = "product";
           detailOpen = false;
           lightboxOpen = false;
-          document.getElementById("home-screen").style.display = "none";
-          document.getElementById("collection-screen").style.display = "none";
-          document.getElementById("product-screen").style.display = "block";
+          syncScreenVisibility();
           renderProduct();
           pushNavState();
+          window.scrollTo({ top: 0, behavior: "smooth" });
         };
         grid.appendChild(card);
       });
-      document.getElementById("home-screen").style.display = "none";
-      document.getElementById("product-screen").style.display = "none";
-      document.getElementById("collection-screen").style.display = "block";
+      syncScreenVisibility();
       renderCollections();
       if (push) pushNavState();
     }
 
-    function resetToAll(push = false) {
-      activeView = "home";
+    function openHomeScreen(push = false) {
+      viewMode = "home";
+      curCol = "";
       detailOpen = false;
       lightboxOpen = false;
-      pickHeroItems();
       document.getElementById("lightbox-modal").classList.remove("open");
-      document.getElementById("product-screen").style.display = "none";
-      document.getElementById("collection-screen").style.display = "none";
-      document.getElementById("home-screen").style.display = "block";
-      renderHomeScreen();
+      pickHeroItems();
+      renderHero();
+      syncScreenVisibility();
+      applyDetailUI();
+      applyTradeUI();
+      renderCollections();
       if (push) pushNavState();
     }
 
@@ -985,6 +1003,7 @@
       }
 
       applyDetailUI();
+      applyTradeUI();
       renderCollections();
     }
 
@@ -1066,40 +1085,40 @@
     window.addEventListener("popstate", (e) => {
       const st = e.state;
       if (!st || st.dwRoot) {
-        tradeOpen = false;
-        applyTradeUI();
-        resetToAll(false);
+        openHomeScreen(false);
         pulseFirstScreen();
         needRearm = true;
         return;
       }
+      viewMode = st.viewMode || "home";
+      curCol = st.curCol || "";
       tradeOpen = Boolean(st.tradeOpen);
-      applyTradeUI();
-      activeView = st.view || "home";
-      curCol = st.curCol && st.curCol !== "Все работы" ? st.curCol : "Свет";
-      filtered = products.filter((p) => p.collection === curCol);
-      idx = typeof st.idx === "number" && filtered[st.idx] ? st.idx : 0;
       detailOpen = Boolean(st.detailOpen);
       lightboxOpen = Boolean(st.lightboxOpen);
+      if (typeof st.heroMobIdx === "number" && heroPicks[st.heroMobIdx]) {
+        heroMobIdx = st.heroMobIdx;
+      }
 
-      if (activeView === "home") {
-        document.getElementById("product-screen").style.display = "none";
-        document.getElementById("collection-screen").style.display = "none";
-        document.getElementById("home-screen").style.display = "block";
-        renderHomeScreen();
-      } else if (activeView === "grid") {
-        openCollectionGrid(curCol, false);
+      if (viewMode === "home") {
+        renderHero();
+        syncScreenVisibility();
+        applyDetailUI();
+        applyTradeUI();
+        renderCollections();
+      } else if (viewMode === "grid") {
+        openCollectionGrid(curCol || "Свет", false);
+        applyTradeUI();
       } else {
-        document.getElementById("home-screen").style.display = "none";
-        document.getElementById("collection-screen").style.display = "none";
-        document.getElementById("product-screen").style.display = "block";
+        filtered = products.filter((p) => p.collection === (curCol || "Свет"));
+        idx = typeof st.idx === "number" && filtered[st.idx] ? st.idx : 0;
+        syncScreenVisibility();
         renderProduct();
         if (typeof st.currentPhotoIdx === "number" && filtered[idx] && filtered[idx].images.length) {
           setActivePhoto(st.currentPhotoIdx);
         }
       }
 
-      if (lightboxOpen && filtered[idx] && filtered[idx].images.length) {
+      if (lightboxOpen && viewMode === "product" && filtered[idx] && filtered[idx].images.length) {
         updateLightboxView();
         document.getElementById("lightbox-modal").classList.add("open");
       } else {
@@ -1114,6 +1133,19 @@
       if (e.key === "Escape") closeLightbox(true);
     });
 
+    let heroTouchStartX = 0;
+    const heroMobFrame = document.getElementById("hero-mob-frame");
+    heroMobFrame.addEventListener("touchstart", (e) => {
+      const t = e.changedTouches.item(0);
+      if (t) heroTouchStartX = t.clientX;
+    }, { passive: true });
+    heroMobFrame.addEventListener("touchend", (e) => {
+      const t = e.changedTouches.item(0);
+      if (!t) return;
+      const diff = t.clientX - heroTouchStartX;
+      if (Math.abs(diff) > 40) stepHeroMobile(diff < 0 ? 1 : -1);
+    }, { passive: true });
+
     let touchStartX = 0;
     const swipeArea = document.getElementById("lb-swipe-area");
     swipeArea.addEventListener("touchstart", (e) => {
@@ -1127,21 +1159,12 @@
       if (Math.abs(diff) > 40) stepLightbox(diff < 0 ? 1 : -1);
     }, { passive: true });
 
-    let heroTouchX = 0;
-    const heroFrame = document.getElementById("home-mobile-frame");
-    heroFrame.addEventListener("touchstart", (e) => {
-      const t = e.changedTouches.item(0);
-      if (t) heroTouchX = t.clientX;
-    }, { passive: true });
-    heroFrame.addEventListener("touchend", (e) => {
-      const t = e.changedTouches.item(0);
-      if (!t) return;
-      const diff = t.clientX - heroTouchX;
-      if (Math.abs(diff) > 40) stepHeroMobile(diff < 0 ? 1 : -1);
-    }, { passive: true });
-
     pickHeroItems();
-    renderHomeScreen();
+    renderHero();
+    syncScreenVisibility();
+    applyDetailUI();
+    applyTradeUI();
+    renderCollections();
     initHistoryBarrier();
   </script>
 </body>
