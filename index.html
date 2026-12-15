@@ -12,8 +12,11 @@
       --muted: #6E5F56;
       --accent: #4A3224;
       --border: rgba(44, 34, 30, 0.14);
+      --wide-pad: 32px;
     }
+
     * { box-sizing: border-box; margin: 0; padding: 0; }
+
     body {
       background-color: var(--bg);
       color: var(--text);
@@ -22,25 +25,39 @@
       display: flex;
       flex-direction: column;
       line-height: 1.5;
-      position: relative;
       overflow-x: hidden;
+      position: relative;
     }
+
     body::before {
       content: "";
       position: fixed;
-      inset: -15%;
+      inset: -12%;
       z-index: -1;
       pointer-events: none;
       background:
-        radial-gradient(45% 42% at 22% 16%, rgba(236, 214, 187, 0.52) 0%, rgba(236, 214, 187, 0) 70%),
-        radial-gradient(48% 45% at 82% 24%, rgba(243, 232, 218, 0.62) 0%, rgba(243, 232, 218, 0) 72%),
-        radial-gradient(50% 46% at 50% 78%, rgba(224, 203, 181, 0.36) 0%, rgba(224, 203, 181, 0) 75%);
-      animation: meshDrift 18s ease-in-out infinite alternate;
+        radial-gradient(circle at 22% 18%, rgba(243, 231, 214, 0.9) 0%, rgba(252, 251, 249, 0) 52%),
+        radial-gradient(circle at 80% 24%, rgba(232, 214, 194, 0.72) 0%, rgba(252, 251, 249, 0) 48%),
+        radial-gradient(circle at 52% 84%, rgba(239, 229, 216, 0.85) 0%, rgba(252, 251, 249, 0) 54%),
+        #FCFBF9;
+      animation: ambientDrift 18s ease-in-out infinite alternate;
     }
-    @keyframes meshDrift {
+
+    @keyframes ambientDrift {
       0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(2%, -2%, 0) scale(1.04); }
+      50% { transform: translate3d(-1.5%, 1.2%, 0) scale(1.03); }
+      100% { transform: translate3d(1.5%, -1%, 0) scale(1.02); }
     }
+
+    @keyframes softRefresh {
+      0% { opacity: 0.72; }
+      100% { opacity: 1; }
+    }
+
+    .root-pulse {
+      animation: softRefresh 0.35s ease;
+    }
+
     a { text-decoration: none; color: inherit; }
 
     header {
@@ -50,10 +67,7 @@
       padding: 44px 20px 36px;
       text-align: left;
     }
-    body.is-home header {
-      max-width: 100%;
-      padding: 44px 28px 32px;
-    }
+
     header h1 {
       font-family: Georgia, serif;
       font-size: 44px;
@@ -61,6 +75,7 @@
       letter-spacing: 0.03em;
       line-height: 1.15;
     }
+
     header p {
       font-family: Georgia, serif;
       font-style: italic;
@@ -77,49 +92,69 @@
       padding: 0 20px;
       flex: 1;
     }
-    body.is-home main {
-      max-width: 100%;
-      padding: 0 28px;
+
+    @media (min-width: 769px) {
+      body.is-home header,
+      body.is-home main,
+      body.is-collection header,
+      body.is-collection main {
+        max-width: none;
+        padding-left: var(--wide-pad);
+        padding-right: var(--wide-pad);
+      }
+
+      body.is-home .collections-sec,
+      body.is-home .trade-sec,
+      body.is-collection .collections-sec,
+      body.is-collection .trade-sec {
+        max-width: 600px;
+      }
     }
-    .root-pulse {
-      animation: rootRefresh 0.32s ease;
+
+    .hero-screen {
+      display: none;
     }
-    @keyframes rootRefresh {
-      0% { opacity: 0.68; transform: translateY(3px); }
-      100% { opacity: 1; transform: translateY(0); }
+
+    body.is-home .hero-screen {
+      display: block;
     }
 
     .hero-desktop {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(3, 1fr);
       gap: 20px;
-      width: 100%;
     }
+
     .hero-card {
       cursor: pointer;
       text-align: left;
     }
+
     .hero-card-img {
       width: 100%;
-      aspect-ratio: 4 / 4.5;
+      aspect-ratio: 4 / 4.3;
       border-radius: 16px;
       overflow: hidden;
       background: var(--surface);
-      box-shadow: 0 8px 28px rgba(44, 34, 30, 0.07);
+      box-shadow: 0 6px 24px rgba(44, 34, 30, 0.06);
     }
+
     .hero-card-img img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
+      transition: transform 0.3s ease;
     }
+
     .hero-card:hover .hero-card-img img {
-      transform: scale(1.025);
+      transform: scale(1.03);
     }
-    .hero-card-caption {
+
+    .hero-card-col {
       font-family: Georgia, serif;
       font-size: 16px;
+      font-weight: 500;
       color: var(--text);
       margin-top: 10px;
     }
@@ -127,58 +162,71 @@
     .hero-mobile {
       display: none;
     }
-    .hero-mob-frame {
-      position: relative;
-      width: 100%;
-      aspect-ratio: 4 / 4.5;
-      border-radius: 16px;
-      overflow: hidden;
-      background: var(--surface);
-      box-shadow: 0 8px 24px rgba(44, 34, 30, 0.07);
-      cursor: pointer;
-      user-select: none;
-      touch-action: pan-y;
+
+    @media (max-width: 768px) {
+      .hero-desktop {
+        display: none;
+      }
+
+      .hero-mobile {
+        display: block;
+      }
+
+      .hero-mob-frame {
+        position: relative;
+        width: 100%;
+        aspect-ratio: 4 / 4.5;
+        border-radius: 16px;
+        overflow: hidden;
+        background: var(--surface);
+        box-shadow: 0 6px 24px rgba(44, 34, 30, 0.06);
+        cursor: pointer;
+        user-select: none;
+        touch-action: pan-y;
+      }
+
+      .hero-mob-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .hero-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        width: 38px;
+        height: 38px;
+        border-radius: 50%;
+        background: rgba(255, 255, 255, 0.56);
+        backdrop-filter: blur(12px) saturate(140%);
+        -webkit-backdrop-filter: blur(12px) saturate(140%);
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        color: var(--text);
+        font-size: 21px;
+        line-height: 1;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(44, 34, 30, 0.12);
+        z-index: 4;
+      }
+
+      .hero-prev { left: 12px; }
+      .hero-next { right: 12px; }
     }
-    .hero-mob-frame img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      display: block;
-    }
-    .hero-mob-arrow {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.62);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.88);
-      color: var(--text);
-      font-size: 22px;
-      line-height: 1;
+
+    .gallery-row {
       display: flex;
-      align-items: center;
-      justify-content: center;
-      cursor: pointer;
-      box-shadow: 0 4px 14px rgba(44, 34, 30, 0.14);
-      z-index: 2;
-    }
-    .hero-mob-arrow.prev { left: 12px; }
-    .hero-mob-arrow.next { right: 12px; }
-
-    .below-hero-wrap {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
+      gap: 14px;
+      align-items: flex-start;
     }
 
-    .gallery-row { display: flex; gap: 14px; align-items: flex-start; }
     .main-img-wrap {
       flex: 1;
-      aspect-ratio: 4/4.3;
+      aspect-ratio: 4 / 4.3;
       background: var(--surface);
       border-radius: 16px;
       overflow: hidden;
@@ -186,23 +234,25 @@
       box-shadow: 0 6px 24px rgba(44, 34, 30, 0.06);
       cursor: zoom-in;
     }
+
     .main-img-wrap.is-empty {
       cursor: default;
-      background: rgba(255, 255, 255, 0.58);
-      border: 1.5px dashed rgba(74, 50, 36, 0.24);
+      border: 1.5px dashed rgba(44, 34, 30, 0.22);
+      background: rgba(255, 255, 255, 0.45);
       box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
     }
-    .empty-slot-placeholder {
+
+    .empty-placeholder {
       text-align: center;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
       padding: 16px;
-      line-height: 1.4;
     }
-    .empty-slot-placeholder strong {
+
+    .empty-placeholder strong {
       display: block;
       font-family: Georgia, serif;
       font-size: 18px;
@@ -210,7 +260,14 @@
       color: var(--text);
       margin-bottom: 4px;
     }
-    .main-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
+
+    .main-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
     .zoom-badge {
       position: absolute;
       right: 12px;
@@ -228,7 +285,15 @@
       box-shadow: 0 4px 12px rgba(44, 34, 30, 0.1);
       pointer-events: none;
     }
-    .thumbs-col { width: 96px; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
+
+    .thumbs-col {
+      width: 96px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-shrink: 0;
+    }
+
     .thumb-btn {
       width: 96px;
       height: 96px;
@@ -241,15 +306,57 @@
       background: var(--surface);
       transition: 0.2s;
     }
-    .thumb-btn.active { border-color: var(--accent); opacity: 1; }
-    .thumb-btn img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
-    .product-info { margin-top: 26px; text-align: left; }
-    .product-title { font-family: Georgia, serif; font-size: 28px; font-weight: 500; line-height: 1.25; }
-    .product-collection-line { font-size: 13.5px; color: var(--muted); margin-top: 6px; }
-    .collection-link { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--text); }
-    .product-price { font-size: 18px; font-weight: 500; margin-top: 10px; }
-    .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; align-items: center; }
+    .thumb-btn.active {
+      border-color: var(--accent);
+      opacity: 1;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .product-info {
+      margin-top: 26px;
+      text-align: left;
+    }
+
+    .product-title {
+      font-family: Georgia, serif;
+      font-size: 28px;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+
+    .product-collection-line {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    .collection-link {
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .product-price {
+      font-size: 18px;
+      font-weight: 500;
+      margin-top: 10px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
 
     .btn {
       padding: 11px 28px;
@@ -263,40 +370,81 @@
       justify-content: center;
       backdrop-filter: blur(12px) saturate(140%);
       -webkit-backdrop-filter: blur(12px) saturate(140%);
+      font-family: inherit;
     }
-    .btn:active, .col-btn:active, .tg-pill:active { transform: scale(0.98); }
+
+    .btn:active, .col-btn:active, .tg-pill:active {
+      transform: scale(0.98);
+    }
+
     .btn-primary {
       background: rgba(74, 50, 36, 0.85);
       color: #FCFBF9;
       border: 1px solid rgba(255, 255, 255, 0.35);
       box-shadow: 0 6px 20px rgba(74, 50, 36, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.38);
     }
-    .btn-primary:hover { background: rgba(62, 41, 29, 0.94); transform: translateY(-1px); }
+
+    .btn-primary:hover {
+      background: rgba(62, 41, 29, 0.94);
+      transform: translateY(-1px);
+    }
+
     .btn-outline {
       background: rgba(255, 255, 255, 0.55);
       color: var(--text);
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 4px 16px rgba(44, 34, 30, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.85); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
 
-    .detail-panel {
+    .btn-outline:hover {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(74, 50, 36, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .detail-drawer {
       display: grid;
       grid-template-rows: 0fr;
       opacity: 0;
-      transition: grid-template-rows 0.32s ease, opacity 0.26s ease, margin-top 0.32s ease;
-      margin-top: 0;
+      transition: grid-template-rows 0.35s ease, opacity 0.3s ease;
     }
-    .detail-panel.open {
+
+    .detail-drawer.open {
       grid-template-rows: 1fr;
       opacity: 1;
-      margin-top: 24px;
     }
-    .detail-panel-inner { overflow: hidden; }
-    .detail-sections { display: flex; flex-direction: column; gap: 18px; }
-    .detail-label { font-size: 11px; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted); font-weight: 600; margin-bottom: 5px; }
-    .detail-legend { font-size: 14.5px; font-style: italic; line-height: 1.6; }
-    .detail-text { font-size: 14.5px; line-height: 1.55; }
+
+    .detail-drawer-inner {
+      overflow: hidden;
+    }
+
+    .detail-sections {
+      margin-top: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--muted);
+      font-weight: 600;
+      margin-bottom: 5px;
+    }
+
+    .detail-legend {
+      font-size: 14.5px;
+      font-style: italic;
+      line-height: 1.6;
+    }
+
+    .detail-text {
+      font-size: 14.5px;
+      line-height: 1.55;
+    }
+
     .back-link {
       display: inline-block;
       margin-top: 20px;
@@ -305,37 +453,135 @@
       text-decoration: underline;
       text-underline-offset: 3px;
       cursor: pointer;
+      background: none;
+      border: none;
+      padding: 0;
+      font-family: inherit;
     }
-    .back-link:hover { color: var(--text); }
 
-    .col-grid-header { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 18px; gap: 12px; }
-    .col-grid-title { font-family: Georgia, serif; font-size: 26px; font-weight: 500; }
-    .col-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px 14px; }
-    .grid-card { cursor: pointer; text-align: left; }
-    .grid-card-img { width: 100%; aspect-ratio: 1/1.05; border-radius: 12px; overflow: hidden; background: var(--surface); box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06); }
+    .back-link:hover {
+      color: var(--text);
+    }
+
+    .col-grid-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 18px;
+      gap: 12px;
+    }
+
+    .col-grid-title {
+      font-family: Georgia, serif;
+      font-size: 26px;
+      font-weight: 500;
+    }
+
+    .col-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px 14px;
+    }
+
+    @media (min-width: 769px) {
+      body.is-collection .col-grid {
+        grid-template-columns: repeat(3, 1fr);
+        column-gap: 20px;
+        row-gap: 34px;
+      }
+
+      body.is-collection .grid-card-img {
+        aspect-ratio: 4 / 4.3;
+        border-radius: 16px;
+      }
+
+      body.is-collection .grid-card-name {
+        font-size: 15px;
+        margin-top: 10px;
+      }
+
+      body.is-collection .grid-card-price {
+        font-size: 14px;
+        margin-top: 3px;
+      }
+    }
+
+    .grid-card {
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .grid-card-img {
+      width: 100%;
+      aspect-ratio: 1 / 1.05;
+      border-radius: 12px;
+      overflow: hidden;
+      background: var(--surface);
+      box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06);
+    }
+
     .grid-card-img.is-empty {
-      background: rgba(255, 255, 255, 0.56);
-      border: 1.5px dashed rgba(74, 50, 36, 0.24);
+      border: 1.5px dashed rgba(44, 34, 30, 0.22);
+      background: rgba(255, 255, 255, 0.42);
       box-shadow: none;
       display: flex;
       align-items: center;
       justify-content: center;
       color: var(--muted);
       font-size: 12.5px;
-      transition: background 0.2s, border-color 0.2s;
     }
-    .grid-card:hover .grid-card-img.is-empty {
-      background: rgba(255, 255, 255, 0.82);
-      border-color: rgba(74, 50, 36, 0.42);
-    }
-    .grid-card-img img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform 0.25s; }
-    .grid-card:hover .grid-card-img img { transform: scale(1.03); }
-    .grid-card-name { font-size: 13px; font-weight: 500; color: var(--text); margin-top: 7px; line-height: 1.3; }
-    .grid-card-price { font-size: 12.5px; color: var(--muted); margin-top: 2px; }
 
-    .collections-sec { margin-top: 44px; text-align: left; }
-    .collections-sec h3 { font-family: Georgia, serif; font-size: 21px; font-weight: 500; margin-bottom: 14px; }
-    .collections-list { display: flex; flex-wrap: wrap; gap: 10px; }
+    .grid-card-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.25s;
+    }
+
+    .grid-card:hover .grid-card-img img {
+      transform: scale(1.03);
+    }
+
+    .grid-card-name {
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--text);
+      margin-top: 7px;
+      line-height: 1.3;
+    }
+
+    .grid-card-price {
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    @media (max-width: 540px) {
+      .col-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px 10px;
+      }
+    }
+
+    .collections-sec {
+      margin-top: 44px;
+      text-align: left;
+    }
+
+    .collections-sec h3 {
+      font-family: Georgia, serif;
+      font-size: 21px;
+      font-weight: 500;
+      margin-bottom: 14px;
+    }
+
+    .collections-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
     .col-btn {
       padding: 9px 20px;
       border-radius: 999px;
@@ -348,11 +594,27 @@
       font-size: 13.5px;
       cursor: pointer;
       transition: all 0.25s ease;
+      font-family: inherit;
     }
-    .col-btn:hover { background: rgba(255, 255, 255, 0.85); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
-    .col-btn.active { background: rgba(74, 50, 36, 0.85); color: #FCFBF9; border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 6px 18px rgba(74, 50, 36, 0.22); }
 
-    .trade-sec { margin-top: 24px; text-align: left; }
+    .col-btn:hover {
+      background: rgba(255, 255, 255, 0.85);
+      border-color: rgba(74, 50, 36, 0.25);
+      transform: translateY(-1px);
+    }
+
+    .col-btn.active {
+      background: rgba(74, 50, 36, 0.85);
+      color: #FCFBF9;
+      border-color: rgba(255, 255, 255, 0.35);
+      box-shadow: 0 6px 18px rgba(74, 50, 36, 0.22);
+    }
+
+    .trade-sec {
+      margin-top: 22px;
+      text-align: left;
+    }
+
     .trade-trigger {
       background: none;
       border: none;
@@ -365,36 +627,51 @@
       cursor: pointer;
       transition: color 0.2s ease;
     }
-    .trade-trigger:hover { color: var(--text); }
+
+    .trade-trigger:hover {
+      color: var(--text);
+    }
+
+    .trade-drawer {
+      display: grid;
+      grid-template-rows: 0fr;
+      opacity: 0;
+      transition: grid-template-rows 0.35s ease, opacity 0.3s ease;
+    }
+
+    .trade-drawer.open {
+      grid-template-rows: 1fr;
+      opacity: 1;
+    }
+
+    .trade-drawer-inner {
+      overflow: hidden;
+    }
+
     .trade-card {
       margin-top: 14px;
       padding: 20px;
       border-radius: 16px;
-      background: rgba(255, 255, 255, 0.56);
+      background: rgba(255, 255, 255, 0.58);
       backdrop-filter: blur(12px) saturate(140%);
       -webkit-backdrop-filter: blur(12px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.9);
       box-shadow: 0 6px 20px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
-    .trade-card-title {
-      font-family: Georgia, serif;
-      font-size: 19px;
-      font-weight: 500;
-      margin-bottom: 8px;
-    }
-    .trade-card-text {
+
+    .trade-card p {
       font-size: 14px;
-      line-height: 1.55;
+      line-height: 1.58;
       color: var(--text);
     }
-    .trade-actions {
+
+    .trade-card-actions {
+      margin-top: 16px;
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 14px;
       flex-wrap: wrap;
-      margin-top: 16px;
     }
-    .trade-actions .back-link { margin-top: 0; }
 
     footer {
       margin-top: 64px;
@@ -404,10 +681,32 @@
       font-size: 12px;
       color: var(--muted);
     }
-    .footer-meta { max-width: 540px; margin: 0 auto; }
-    .footer-main { font-weight: 500; color: var(--text); margin-bottom: 6px; }
-    .footer-sub { font-size: 11px; opacity: 0.85; }
-    .f-sep::after { content: " "; }
+
+    footer p {
+      max-width: 540px;
+      margin: 0 auto 6px;
+    }
+
+    .footer-title-line {
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .footer-sub-line {
+      font-size: 11px;
+      opacity: 0.85;
+    }
+
+    .f-line {
+      display: inline;
+    }
+
+    @media (max-width: 768px) {
+      .f-line {
+        display: block;
+      }
+    }
+
     .tg-pill {
       display: inline-flex;
       align-items: center;
@@ -425,38 +724,82 @@
       font-weight: 500;
       transition: 0.25s;
     }
-    .tg-pill:hover { background: rgba(255, 255, 255, 0.88); transform: translateY(-1px); }
-    .footer-legal {
-      max-width: 540px;
+
+    .tg-pill:hover {
+      background: rgba(255, 255, 255, 0.88);
+      transform: translateY(-1px);
+    }
+
+    .copyright-note {
       margin: 14px auto 0;
+      max-width: 560px;
       font-size: 9.5px;
       line-height: 1.45;
       color: var(--muted);
       opacity: 0.78;
     }
 
-    @media (max-width: 768px) {
-      .hero-desktop { display: none; }
-      .hero-mobile { display: block; }
-      body.is-home header { padding: 28px 20px 24px; }
-      body.is-home main { padding: 0 20px; }
-      .f-line { display: block; }
-      .f-sep { display: none; }
-    }
-    @media (max-width: 540px) {
-      header { padding: 28px 20px 24px; }
-      header h1 { font-size: 32px; }
-      header p { padding-left: 8px; }
-      .gallery-row { gap: 10px; }
-      .thumbs-col { width: 72px; gap: 8px; }
-      .thumb-btn { width: 72px; height: 72px; border-radius: 10px; }
-      .col-grid { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
+    .cr-break {
+      display: block;
     }
 
-    .modal-bg { position: fixed; inset: 0; background: rgba(20, 12, 9, 0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
-    .modal-bg.open { display: flex; }
-    .lb-wrap { position: relative; display: flex; align-items: center; justify-content: center; max-width: 94vw; max-height: 90vh; user-select: none; touch-action: pan-y; }
-    .lightbox-img { max-width: calc(100vw - 150px); max-height: 82vh; border-radius: 12px; display: block; }
+    @media (max-width: 540px) {
+      header {
+        padding: 28px 20px 24px;
+      }
+      header h1 {
+        font-size: 32px;
+      }
+      header p {
+        padding-left: 8px;
+      }
+      .gallery-row {
+        gap: 10px;
+      }
+      .thumbs-col {
+        width: 72px;
+        gap: 8px;
+      }
+      .thumb-btn {
+        width: 72px;
+        height: 72px;
+        border-radius: 10px;
+      }
+    }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 12, 9, 0.85);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 100;
+    }
+
+    .modal-bg.open {
+      display: flex;
+    }
+
+    .lb-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 94vw;
+      max-height: 90vh;
+      user-select: none;
+      touch-action: pan-y;
+    }
+
+    .lightbox-img {
+      max-width: calc(100vw - 150px);
+      max-height: 82vh;
+      border-radius: 12px;
+      display: block;
+    }
+
     .lb-nav {
       position: absolute;
       top: 50%;
@@ -477,9 +820,15 @@
       z-index: 110;
       transition: 0.2s;
     }
-    .lb-nav:hover { background: rgba(255, 255, 255, 0.48); transform: translateY(-50%) scale(1.06); }
+
+    .lb-nav:hover {
+      background: rgba(255, 255, 255, 0.48);
+      transform: translateY(-50%) scale(1.06);
+    }
+
     .lb-prev { left: -58px; }
     .lb-next { right: -58px; }
+
     .lb-close {
       position: fixed;
       top: 18px;
@@ -496,6 +845,7 @@
       cursor: pointer;
       z-index: 110;
     }
+
     .lb-counter {
       position: fixed;
       bottom: 20px;
@@ -508,6 +858,7 @@
       border-radius: 999px;
       font-size: 13px;
     }
+
     @media (max-width: 680px) {
       .lightbox-img { max-width: 92vw; }
       .lb-prev { left: 12px; }
@@ -518,111 +869,120 @@
 </head>
 <body class="is-home">
   <header>
-    <a href="javascript:void(0)" onclick="openHomeScreen(true); return false;">
+    <a href="javascript:void(0)" onclick="resetToHome(); return false;">
       <h1>Driftwood Studio</h1>
       <p>Авторские предметы интерьера из дерева</p>
     </a>
   </header>
 
   <main id="app-main">
-    <section id="home-screen">
+    <section id="hero-screen" class="hero-screen">
       <div id="hero-desktop" class="hero-desktop"></div>
       <div class="hero-mobile">
-        <div id="hero-mob-frame" class="hero-mob-frame" onclick="openCurrentHeroItem()">
+        <div id="hero-mob-frame" class="hero-mob-frame">
+          <button type="button" class="hero-nav-btn hero-prev" aria-label="Предыдущая коллекция" onclick="stepHeroMobile(-1, event)">‹</button>
           <img id="hero-mob-img" src="" alt="" />
-          <button type="button" class="hero-mob-arrow prev" aria-label="Предыдущее фото" onclick="event.stopPropagation(); stepHeroMobile(-1);">‹</button>
-          <button type="button" class="hero-mob-arrow next" aria-label="Следующее фото" onclick="event.stopPropagation(); stepHeroMobile(1);">›</button>
+          <button type="button" class="hero-nav-btn hero-next" aria-label="Следующая коллекция" onclick="stepHeroMobile(1, event)">›</button>
         </div>
-        <div id="hero-mob-caption" class="hero-card-caption"></div>
+        <div id="hero-mob-col" class="hero-card-col"></div>
       </div>
     </section>
 
-    <div class="below-hero-wrap">
-      <div id="product-screen" style="display: none;">
-        <div class="gallery-row">
-          <div id="main-img-wrap" class="main-img-wrap" onclick="openLightbox(true)">
-            <img id="main-image" src="" alt="" />
-            <div id="empty-slot-box" class="empty-slot-placeholder" style="display: none;">
-              <strong id="empty-slot-label"></strong>
-              <span>Фото и описание скоро появятся</span>
-            </div>
-            <div id="zoom-badge" class="zoom-badge">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-                <circle cx="11" cy="11" r="8"></circle>
-                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-              </svg>
-            </div>
+    <div id="product-screen" style="display: none;">
+      <div class="gallery-row">
+        <div id="main-img-wrap" class="main-img-wrap" onclick="openLightbox()">
+          <img id="main-image" src="" alt="" />
+          <div id="empty-placeholder" class="empty-placeholder" style="display: none;"></div>
+          <div id="zoom-badge" class="zoom-badge">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="8"></circle>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            </svg>
           </div>
-          <div id="thumbnails" class="thumbs-col"></div>
+        </div>
+        <div id="thumbnails" class="thumbs-col"></div>
+      </div>
+
+      <div id="summary-view" class="product-info">
+        <h2 id="product-title" class="product-title"></h2>
+        <div class="product-collection-line">
+          Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection)"></span>
+        </div>
+        <div id="product-price" class="product-price"></div>
+        <div class="actions">
+          <button id="detail-toggle-btn" type="button" class="btn btn-primary" onclick="showDetailView()">Детальнее</button>
+          <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
+          <button type="button" class="btn btn-outline" onclick="nextProduct()">Хочу ещё...</button>
         </div>
 
-        <div class="product-info">
-          <h2 id="product-title" class="product-title"></h2>
-          <div class="product-collection-line">
-            Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection, true)"></span>
-          </div>
-          <div id="product-price" class="product-price"></div>
-          <div class="actions">
-            <button type="button" id="detail-toggle-btn" class="btn btn-primary" onclick="showDetailView(true)">Детальнее</button>
-            <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
-            <button type="button" class="btn btn-outline" onclick="nextProduct(true)">Хочу ещё...</button>
-          </div>
-
-          <div id="detail-panel" class="detail-panel" aria-hidden="true">
-            <div class="detail-panel-inner">
-              <div class="detail-sections">
-                <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
-                <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
-                <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
+        <div id="detail-drawer" class="detail-drawer">
+          <div class="detail-drawer-inner">
+            <div class="detail-sections">
+              <div>
+                <div class="detail-label">Легенда</div>
+                <p id="detail-legend" class="detail-legend"></p>
               </div>
-              <span class="back-link" onclick="showSummaryView(true)">Свернуть описание</span>
+              <div>
+                <div class="detail-label">Материалы</div>
+                <p id="detail-materials" class="detail-text"></p>
+              </div>
+              <div>
+                <div class="detail-label">Размер</div>
+                <p id="detail-size" class="detail-text"></p>
+              </div>
             </div>
+            <button type="button" class="back-link" onclick="showSummaryView()">Свернуть описание</button>
           </div>
         </div>
       </div>
-
-      <div id="collection-screen" style="display: none;">
-        <div class="col-grid-header">
-          <h2 id="grid-col-title" class="col-grid-title"></h2>
-          <span class="back-link" style="margin-top:0;" onclick="openHomeScreen(true)">← На главную</span>
-        </div>
-        <div id="collection-grid" class="col-grid"></div>
-      </div>
-
-      <section class="collections-sec">
-        <h3>Коллекции</h3>
-        <div id="collections-list" class="collections-list"></div>
-      </section>
-
-      <section class="trade-sec">
-        <button type="button" id="trade-trigger-btn" class="trade-trigger" onclick="toggleTradePanel(true)">Комплектация интерьеров</button>
-        <div id="trade-panel" class="detail-panel" aria-hidden="true">
-          <div class="detail-panel-inner">
-            <div class="trade-card">
-              <h4 class="trade-card-title">Комплектация интерьеров</h4>
-              <p class="trade-card-text">Подбираем пары и малые серии светильников и скульптур из дерева под частные интерьеры, кофейни и бутик-отели. Адаптируем высоту, оттенок обжига, длину шнура и тип подключения (под розетку или скрытый вывод в стене). Пришлите фото пространства или размеры — покажем подходящие заготовки из мастерской.</p>
-              <div class="trade-actions">
-                <a id="trade-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить проект в Telegram</a>
-                <span class="back-link" onclick="closeTradePanel(true)">Свернуть</span>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
     </div>
+
+    <div id="collection-screen" style="display: none;">
+      <div class="col-grid-header">
+        <h2 id="grid-col-title" class="col-grid-title"></h2>
+        <button type="button" class="back-link" style="margin-top: 0;" onclick="resetToHome()">← На главную</button>
+      </div>
+      <div id="collection-grid" class="col-grid"></div>
+    </div>
+
+    <section class="collections-sec">
+      <h3>Коллекции</h3>
+      <div id="collections-list" class="collections-list"></div>
+    </section>
+
+    <section class="trade-sec">
+      <button id="trade-trigger-btn" type="button" class="trade-trigger" onclick="toggleTradePanel()">Комплектация интерьеров</button>
+      <div id="trade-drawer" class="trade-drawer">
+        <div class="trade-drawer-inner">
+          <div class="trade-card">
+            <p>Подбираем пары и малые серии светильников и скульптур из дерева под частные интерьеры, кофейни и бутик-отели. Адаптируем высоту, оттенок обжига, длину шнура и тип подключения (под розетку или скрытый вывод в стене). Пришлите фото пространства или размеры — покажем подходящие заготовки из мастерской.</p>
+            <div class="trade-card-actions">
+              <a id="trade-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить проект в Telegram</a>
+              <button type="button" class="back-link" style="margin-top: 0;" onclick="toggleTradePanel(false)">Свернуть</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer>
-    <div class="footer-meta">
-      <p class="footer-main"><span class="f-line">2026 Driftwood Studio</span><span class="f-sep"></span><span class="f-line">Авторские предметы интерьера из дерева</span></p>
-      <p class="footer-sub"><span class="f-line">Все изделия выполнены вручную</span><span class="f-sep"></span><span class="f-line">в единственном экземпляре или малыми сериями</span></p>
-    </div>
+    <p class="footer-title-line">
+      <span class="f-line">2026 Driftwood Studio</span>
+      <span class="f-line">Авторские предметы интерьера из дерева</span>
+    </p>
+    <p class="footer-sub-line">
+      <span class="f-line">Все изделия выполнены вручную</span>
+      <span class="f-line">в единственном экземпляре или малыми сериями</span>
+    </p>
     <a id="footer-tg" href="#" target="_blank" rel="noopener noreferrer" class="tg-pill">Telegram @astra_in_space</a>
-    <p class="footer-legal">Авторское право на все материалы этого сайта принадлежит О. В. Соболюк, если не указано иное,<br />и охраняется в соответствии с Гражданским кодексом РФ.</p>
+    <p class="copyright-note">
+      Авторское право на все материалы этого сайта принадлежит О. В. Соболюк, если не указано иное,<span class="cr-break">и охраняется в соответствии с Гражданским кодексом РФ.</span>
+    </p>
   </footer>
 
-  <div id="lightbox-modal" class="modal-bg" onclick="if(event.target===this) closeLightbox(true)">
-    <button type="button" class="lb-close" onclick="closeLightbox(true)">✕</button>
+  <div id="lightbox-modal" class="modal-bg" onclick="if (event.target === this) closeLightbox()">
+    <button type="button" class="lb-close" onclick="closeLightbox()">✕</button>
     <div class="lb-wrap" id="lb-swipe-area">
       <button type="button" id="lb-prev-btn" class="lb-nav lb-prev" onclick="stepLightbox(-1)">‹</button>
       <img id="lightbox-img" class="lightbox-img" src="" alt="" />
@@ -635,19 +995,6 @@
     const TG = "astra_in_space";
     const TG_URL = ["https://", "t.", "me/"].join("");
     const COLS = ["Свет", "Коряги и скульптура", "Предметы интерьера"];
-
-    function makeEmptySlot(collection, slotNumber) {
-      return {
-        name: `Слот ${slotNumber}`,
-        collection,
-        price: "—",
-        legend: "—",
-        materials: "—",
-        size: "—",
-        images: [],
-        empty: true
-      };
-    }
 
     const products = [
       {
@@ -668,11 +1015,10 @@
         size: "Высота 34 см, ширина 22 см",
         images: ["halo1.jpg", "halo2.jpg", "halo3.jpg"]
       },
-      makeEmptySlot("Свет", 3),
-      makeEmptySlot("Свет", 4),
-      makeEmptySlot("Свет", 5),
-      makeEmptySlot("Свет", 6),
-
+      { name: "Слот 3", collection: "Свет", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 4", collection: "Свет", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 5", collection: "Свет", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 6", collection: "Свет", price: "", legend: "", materials: "", size: "", images: [], empty: true },
       {
         name: "Дрифтвуд-скульптура «Течение»",
         collection: "Коряги и скульптура",
@@ -682,12 +1028,11 @@
         size: "Высота 38 см, ширина 21 см",
         images: ["lamp2.jpg", "lamp1.jpg"]
       },
-      makeEmptySlot("Коряги и скульптура", 2),
-      makeEmptySlot("Коряги и скульптура", 3),
-      makeEmptySlot("Коряги и скульптура", 4),
-      makeEmptySlot("Коряги и скульптура", 5),
-      makeEmptySlot("Коряги и скульптура", 6),
-
+      { name: "Слот 2", collection: "Коряги и скульптура", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 3", collection: "Коряги и скульптура", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 4", collection: "Коряги и скульптура", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 5", collection: "Коряги и скульптура", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 6", collection: "Коряги и скульптура", price: "", legend: "", materials: "", size: "", images: [], empty: true },
       {
         name: "Сервировочная доска «Край леса»",
         collection: "Предметы интерьера",
@@ -697,260 +1042,307 @@
         size: "Длина 42 см, ширина 22 см, толщина 3 см",
         images: ["lamp3.jpg", "lamp1.jpg"]
       },
-      makeEmptySlot("Предметы интерьера", 2),
-      makeEmptySlot("Предметы интерьера", 3),
-      makeEmptySlot("Предметы интерьера", 4),
-      makeEmptySlot("Предметы интерьера", 5),
-      makeEmptySlot("Предметы интерьера", 6)
+      { name: "Слот 2", collection: "Предметы интерьера", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 3", collection: "Предметы интерьера", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 4", collection: "Предметы интерьера", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 5", collection: "Предметы интерьера", price: "", legend: "", materials: "", size: "", images: [], empty: true },
+      { name: "Слот 6", collection: "Предметы интерьера", price: "", legend: "", materials: "", size: "", images: [], empty: true }
     ];
 
+    function pickHeroPicks() {
+      return COLS.map(col => {
+        const filled = products
+          .map((item, globalIdx) => ({ item, globalIdx, colIdx: products.filter(p => p.collection === col).indexOf(item) }))
+          .filter(entry => entry.item.collection === col && !entry.item.empty && entry.item.images && entry.item.images.length > 0);
+        if (!filled.length) return null;
+        return filled[Math.floor(Math.random() * filled.length)];
+      }).filter(Boolean);
+    }
+
+    let heroPicks = pickHeroPicks();
+    let heroMobIdx = 0;
+
     let viewMode = "home";
-    let curCol = "";
-    let filtered = products.filter((p) => p.collection === "Свет");
+    let curCol = "Свет";
+    let filtered = products.filter(p => p.collection === curCol);
     let idx = 0;
     let currentPhotoIdx = 0;
     let detailOpen = false;
-    let tradeOpen = false;
     let lightboxOpen = false;
-    let needRearm = false;
-    let heroPicks = [];
-    let heroMobIdx = 0;
+    let tradeOpen = false;
+    let applyingHistory = false;
+    let needBarrierRearm = false;
 
     document.getElementById("footer-tg").href = TG_URL + TG;
     document.getElementById("trade-tg-btn").href =
-      TG_URL + TG + "?text=" + encodeURIComponent(
-        "Здравствуйте! Интересует комплектация интерьера из Driftwood Studio. Город: , количество предметов: , желаемые размеры: , сроки: ."
-      );
+      TG_URL + TG + "?text=" +
+      encodeURIComponent("Здравствуйте! Интересует комплектация интерьера изделиями Driftwood Studio. Город, количество предметов, желаемые размеры и сроки: ");
 
-    function pickHeroItems() {
-      heroPicks = COLS.map((col) => {
-        const colItems = products.filter((p) => p.collection === col);
-        const filled = colItems.filter((p) => !p.empty && p.images.length > 0);
-        const pool = filled.length ? filled : colItems;
-        const chosen = pool[Math.floor(Math.random() * pool.length)];
-        return {
-          collection: col,
-          item: chosen,
-          indexInCol: colItems.indexOf(chosen)
-        };
-      });
-      heroMobIdx = Math.floor(Math.random() * heroPicks.length);
+    function syncBodyModeClass() {
+      document.body.classList.toggle("is-home", viewMode === "home");
+      document.body.classList.toggle("is-collection", viewMode === "collection");
     }
 
     function openHeroPick(pick) {
-      if (!pick || !pick.item) return;
+      if (!pick) return;
+      curCol = pick.item.collection;
+      filtered = products.filter(p => p.collection === curCol);
+      idx = Math.max(0, pick.colIdx);
       viewMode = "product";
-      curCol = pick.collection;
-      filtered = products.filter((p) => p.collection === curCol);
-      idx = pick.indexInCol >= 0 ? pick.indexInCol : 0;
       detailOpen = false;
-      lightboxOpen = false;
-      syncScreenVisibility();
+      syncBodyModeClass();
+      document.getElementById("hero-screen").style.display = "none";
+      document.getElementById("collection-screen").style.display = "none";
+      document.getElementById("product-screen").style.display = "block";
+      applyDetailState(false);
       renderProduct();
-      pushNavState();
       window.scrollTo({ top: 0, behavior: "smooth" });
+      recordStep();
     }
 
     function renderHero() {
-      const desktopBox = document.getElementById("hero-desktop");
-      desktopBox.innerHTML = "";
-      heroPicks.forEach((pick) => {
+      const desk = document.getElementById("hero-desktop");
+      desk.innerHTML = "";
+      heroPicks.forEach(pick => {
         const card = document.createElement("div");
         card.className = "hero-card";
-        const src = pick.item.images[0] || "";
-        card.innerHTML = `<div class="hero-card-img"><img src="${src}" alt="${pick.collection}"></div><div class="hero-card-caption">${pick.collection}</div>`;
+        card.innerHTML = `<div class="hero-card-img"><img src="${pick.item.images[0]}" alt=""></div><div class="hero-card-col">${pick.item.collection}</div>`;
         card.onclick = () => openHeroPick(pick);
-        desktopBox.appendChild(card);
+        desk.appendChild(card);
       });
-      updateHeroMobile();
+      renderHeroMobile();
     }
 
-    function updateHeroMobile() {
-      const pick = heroPicks[heroMobIdx];
-      if (!pick) return;
-      const img = document.getElementById("hero-mob-img");
-      img.src = pick.item.images[0] || "";
-      img.alt = pick.collection;
-      document.getElementById("hero-mob-caption").textContent = pick.collection;
-    }
-
-    function stepHeroMobile(dir) {
+    function renderHeroMobile() {
       if (!heroPicks.length) return;
+      heroMobIdx = ((heroMobIdx % heroPicks.length) + heroPicks.length) % heroPicks.length;
+      const pick = heroPicks[heroMobIdx];
+      document.getElementById("hero-mob-img").src = pick.item.images[0];
+      document.getElementById("hero-mob-col").textContent = pick.item.collection;
+    }
+
+    function stepHeroMobile(dir, e) {
+      if (e) e.stopPropagation();
+      if (heroPicks.length <= 1) return;
       heroMobIdx = (heroMobIdx + dir + heroPicks.length) % heroPicks.length;
-      updateHeroMobile();
+      renderHeroMobile();
     }
 
-    function openCurrentHeroItem() {
+    document.getElementById("hero-mob-frame").addEventListener("click", () => {
       openHeroPick(heroPicks[heroMobIdx]);
-    }
+    });
 
-    function syncScreenVisibility() {
-      document.body.classList.toggle("is-home", viewMode === "home");
-      document.getElementById("home-screen").style.display = viewMode === "home" ? "block" : "none";
-      document.getElementById("product-screen").style.display = viewMode === "product" ? "block" : "none";
-      document.getElementById("collection-screen").style.display = viewMode === "grid" ? "block" : "none";
-    }
+    let heroTouchX = 0;
+    const heroMobFrame = document.getElementById("hero-mob-frame");
+    heroMobFrame.addEventListener("touchstart", (e) => {
+      const t = e.changedTouches.item(0);
+      if (t) heroTouchX = t.clientX;
+    }, { passive: true });
+    heroMobFrame.addEventListener("touchend", (e) => {
+      const t = e.changedTouches.item(0);
+      if (!t) return;
+      const diff = t.clientX - heroTouchX;
+      if (Math.abs(diff) > 36) stepHeroMobile(diff < 0 ? 1 : -1);
+    }, { passive: true });
 
-    function snapshotState() {
+    function captureState() {
       return {
-        dw: true,
+        dwNode: true,
         viewMode,
         curCol,
         idx,
-        currentPhotoIdx,
+        photoIdx: currentPhotoIdx,
         detailOpen,
-        tradeOpen,
         lightboxOpen,
-        heroMobIdx
+        tradeOpen
       };
     }
 
-    function pushNavState() {
+    function applyTradeState(open) {
+      tradeOpen = !!open;
+      document.getElementById("trade-drawer").classList.toggle("open", tradeOpen);
+      document.getElementById("trade-trigger-btn").setAttribute("aria-expanded", tradeOpen ? "true" : "false");
+    }
+
+    function toggleTradePanel(forceState) {
+      const savedY = window.scrollY;
+      const next = typeof forceState === "boolean" ? forceState : !tradeOpen;
+      applyTradeState(next);
+      window.scrollTo(0, savedY);
+      requestAnimationFrame(() => window.scrollTo(0, savedY));
+      recordStep();
+    }
+
+    function recordStep() {
+      if (applyingHistory) return;
       try {
-        history.pushState(snapshotState(), "");
+        history.pushState(captureState(), "");
+        needBarrierRearm = false;
       } catch (e) {}
+    }
+
+    function pulseRootRefresh() {
+      const el = document.getElementById("app-main");
+      el.classList.remove("root-pulse");
+      void el.offsetWidth;
+      el.classList.add("root-pulse");
     }
 
     function initHistoryBarrier() {
       try {
-        history.replaceState({ dwRoot: true }, "");
-        history.pushState(snapshotState(), "");
+        history.replaceState({ dwRoot: true, ...captureState() }, "");
+        history.pushState(captureState(), "");
       } catch (e) {}
     }
 
-    function rearmRootBarrier() {
-      if (!needRearm) return;
-      needRearm = false;
-      try {
-        history.pushState(snapshotState(), "");
-      } catch (e) {}
-    }
+    document.addEventListener("pointerdown", () => {
+      if (needBarrierRearm) {
+        needBarrierRearm = false;
+        try {
+          history.pushState(captureState(), "");
+        } catch (e) {}
+      }
+    }, { passive: true });
 
-    ["pointerdown", "touchstart", "click", "keydown"].forEach((evt) => {
-      document.addEventListener(evt, rearmRootBarrier, { passive: true });
+    window.addEventListener("popstate", (e) => {
+      const st = e.state;
+      applyingHistory = true;
+      if (!st || st.dwRoot) {
+        heroPicks = pickHeroPicks();
+        applyState({
+          viewMode: "home",
+          curCol,
+          idx: 0,
+          photoIdx: 0,
+          detailOpen: false,
+          lightboxOpen: false,
+          tradeOpen: false
+        });
+        pulseRootRefresh();
+        needBarrierRearm = true;
+        applyingHistory = false;
+        return;
+      }
+      applyState(st);
+      applyingHistory = false;
     });
 
-    function pulseFirstScreen() {
-      const mainEl = document.getElementById("app-main");
-      mainEl.classList.remove("root-pulse");
-      void mainEl.offsetWidth;
-      mainEl.classList.add("root-pulse");
-    }
+    function applyState(st) {
+      viewMode = st.viewMode || "home";
+      curCol = st.curCol || "Свет";
+      filtered = products.filter(p => p.collection === curCol);
+      idx = Math.min(Math.max(0, st.idx || 0), Math.max(0, filtered.length - 1));
+      currentPhotoIdx = st.photoIdx || 0;
+      detailOpen = !!st.detailOpen;
+      lightboxOpen = !!st.lightboxOpen;
+      applyTradeState(!!st.tradeOpen);
+      syncBodyModeClass();
 
-    function applyDetailUI() {
-      const panel = document.getElementById("detail-panel");
-      const detailBtn = document.getElementById("detail-toggle-btn");
-      const buyBtn = document.getElementById("buy-tg-btn");
-      if (detailOpen) {
-        panel.classList.add("open");
-        panel.setAttribute("aria-hidden", "false");
-        detailBtn.style.display = "none";
-        buyBtn.style.display = "inline-flex";
+      if (viewMode === "home") {
+        document.getElementById("product-screen").style.display = "none";
+        document.getElementById("collection-screen").style.display = "none";
+        document.getElementById("hero-screen").style.display = "block";
+        renderHero();
+        renderCollections();
+      } else if (viewMode === "collection") {
+        renderCollectionGridDOM(curCol);
+        document.getElementById("hero-screen").style.display = "none";
+        document.getElementById("product-screen").style.display = "none";
+        document.getElementById("collection-screen").style.display = "block";
+        renderCollections();
       } else {
-        panel.classList.remove("open");
-        panel.setAttribute("aria-hidden", "true");
-        detailBtn.style.display = "inline-flex";
-        buyBtn.style.display = "none";
+        document.getElementById("hero-screen").style.display = "none";
+        document.getElementById("collection-screen").style.display = "none";
+        document.getElementById("product-screen").style.display = "block";
+        applyDetailState(detailOpen);
+        renderProduct(currentPhotoIdx);
       }
-    }
 
-    function applyTradeUI() {
-      const panel = document.getElementById("trade-panel");
-      if (tradeOpen) {
-        panel.classList.add("open");
-        panel.setAttribute("aria-hidden", "false");
+      if (lightboxOpen && filtered[idx] && !filtered[idx].empty) {
+        updateLightboxView();
+        document.getElementById("lightbox-modal").classList.add("open");
       } else {
-        panel.classList.remove("open");
-        panel.setAttribute("aria-hidden", "true");
+        lightboxOpen = false;
+        document.getElementById("lightbox-modal").classList.remove("open");
       }
-    }
-
-    function keepScrollPosition(savedY) {
-      window.scrollTo(0, savedY);
-      requestAnimationFrame(() => window.scrollTo(0, savedY));
-    }
-
-    function toggleTradePanel(push = false) {
-      const savedY = window.scrollY;
-      tradeOpen = !tradeOpen;
-      applyTradeUI();
-      keepScrollPosition(savedY);
-      if (push) pushNavState();
-    }
-
-    function closeTradePanel(push = false) {
-      const savedY = window.scrollY;
-      tradeOpen = false;
-      applyTradeUI();
-      keepScrollPosition(savedY);
-      if (push) pushNavState();
     }
 
     function renderCollections() {
       const box = document.getElementById("collections-list");
       box.innerHTML = "";
-      const highlightedCol = viewMode === "home" ? "" : curCol;
+      const activeItem = filtered[idx];
+      const highlightedCol = viewMode === "home" ? "" : (viewMode === "collection" ? curCol : (activeItem ? activeItem.collection : ""));
 
-      COLS.forEach((c) => {
+      COLS.forEach(c => {
         const b = document.createElement("button");
         b.type = "button";
         b.textContent = c;
         b.className = "col-btn" + (c === highlightedCol ? " active" : "");
-        b.onclick = () => openCollectionGrid(c, true);
+        b.onclick = () => (c === curCol && viewMode === "collection") ? resetToHome() : openCollectionGrid(c);
         box.appendChild(b);
       });
     }
 
-    function openCollectionGrid(c, push = false) {
-      viewMode = "grid";
-      curCol = c;
-      filtered = products.filter((p) => p.collection === c);
+    function renderCollectionGridDOM(c) {
       document.getElementById("grid-col-title").textContent = c;
       const grid = document.getElementById("collection-grid");
       grid.innerHTML = "";
       filtered.forEach((item, i) => {
         const card = document.createElement("div");
         card.className = "grid-card";
-        if (item.empty || !item.images.length) {
-          card.innerHTML = `<div class="grid-card-img is-empty">${item.name}</div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">—</div>`;
+        if (item.empty) {
+          card.innerHTML = `<div class="grid-card-img is-empty">${item.name}</div><div class="grid-card-name" style="color:var(--muted);">${item.name}</div>`;
         } else {
           card.innerHTML = `<div class="grid-card-img"><img src="${item.images[0]}" alt=""></div><div class="grid-card-name">${item.name}</div><div class="grid-card-price">${item.price}</div>`;
         }
         card.onclick = () => {
-          viewMode = "product";
           idx = i;
+          viewMode = "product";
           detailOpen = false;
-          lightboxOpen = false;
-          syncScreenVisibility();
+          syncBodyModeClass();
+          document.getElementById("hero-screen").style.display = "none";
+          document.getElementById("collection-screen").style.display = "none";
+          document.getElementById("product-screen").style.display = "block";
+          applyDetailState(false);
           renderProduct();
-          pushNavState();
           window.scrollTo({ top: 0, behavior: "smooth" });
+          recordStep();
         };
         grid.appendChild(card);
       });
-      syncScreenVisibility();
-      renderCollections();
-      if (push) pushNavState();
     }
 
-    function openHomeScreen(push = false) {
-      viewMode = "home";
-      curCol = "";
-      detailOpen = false;
-      lightboxOpen = false;
-      document.getElementById("lightbox-modal").classList.remove("open");
-      pickHeroItems();
-      renderHero();
-      syncScreenVisibility();
-      applyDetailUI();
-      applyTradeUI();
+    function openCollectionGrid(c) {
+      curCol = c;
+      filtered = products.filter(p => p.collection === c);
+      viewMode = "collection";
+      syncBodyModeClass();
+      renderCollectionGridDOM(c);
+      document.getElementById("hero-screen").style.display = "none";
+      document.getElementById("product-screen").style.display = "none";
+      document.getElementById("collection-screen").style.display = "block";
       renderCollections();
-      if (push) pushNavState();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      recordStep();
+    }
+
+    function resetToHome() {
+      viewMode = "home";
+      detailOpen = false;
+      heroPicks = pickHeroPicks();
+      syncBodyModeClass();
+      document.getElementById("product-screen").style.display = "none";
+      document.getElementById("collection-screen").style.display = "none";
+      document.getElementById("hero-screen").style.display = "block";
+      renderHero();
+      renderCollections();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+      recordStep();
     }
 
     function setActivePhoto(photoIndex) {
       const p = filtered[idx];
-      if (!p || !p.images[photoIndex]) return;
+      if (!p || p.empty || !p.images[photoIndex]) return;
       currentPhotoIdx = photoIndex;
       document.getElementById("main-image").src = p.images[photoIndex];
       Array.from(document.getElementById("thumbnails").children).forEach((el, k) => {
@@ -958,39 +1350,56 @@
       });
     }
 
-    function renderProduct() {
+    function applyDetailState(open) {
+      detailOpen = !!open;
+      const drawer = document.getElementById("detail-drawer");
+      const detailBtn = document.getElementById("detail-toggle-btn");
+      const buyBtn = document.getElementById("buy-tg-btn");
+      const p = filtered[idx];
+      drawer.classList.toggle("open", detailOpen);
+      if (detailOpen) {
+        detailBtn.style.display = "none";
+        buyBtn.style.display = (p && !p.empty) ? "inline-flex" : "none";
+      } else {
+        detailBtn.style.display = "inline-flex";
+        buyBtn.style.display = "none";
+      }
+    }
+
+    function renderProduct(initialPhoto = 0) {
       const p = filtered[idx];
       if (!p) return;
-      document.getElementById("product-title").textContent = p.name;
-      document.getElementById("product-collection").textContent = p.collection;
-      document.getElementById("product-price").textContent = p.price;
-      document.getElementById("detail-legend").textContent = p.legend;
-      document.getElementById("detail-materials").textContent = p.materials;
-      document.getElementById("detail-size").textContent = p.size;
-      const msg = encodeURIComponent("Здравствуйте! Хочу купить изделие из Driftwood Studio: «" + p.name + "» (" + p.price + ").");
-      document.getElementById("buy-tg-btn").href = TG_URL + TG + "?text=" + msg;
-
       const wrap = document.getElementById("main-img-wrap");
       const mainImg = document.getElementById("main-image");
-      const emptyBox = document.getElementById("empty-slot-box");
+      const placeholder = document.getElementById("empty-placeholder");
       const zoomBadge = document.getElementById("zoom-badge");
       const thumbs = document.getElementById("thumbnails");
-      thumbs.innerHTML = "";
 
+      document.getElementById("product-title").textContent = p.name;
+      document.getElementById("product-collection").textContent = p.collection;
+      document.getElementById("product-price").textContent = p.empty ? "Слот пока не заполнен" : p.price;
+      document.getElementById("detail-legend").textContent = p.legend || "—";
+      document.getElementById("detail-materials").textContent = p.materials || "—";
+      document.getElementById("detail-size").textContent = p.size || "—";
+
+      thumbs.innerHTML = "";
       if (p.empty || !p.images.length) {
         wrap.classList.add("is-empty");
         mainImg.style.display = "none";
-        mainImg.removeAttribute("src");
         zoomBadge.style.display = "none";
-        emptyBox.style.display = "block";
-        document.getElementById("empty-slot-label").textContent = p.name;
+        placeholder.style.display = "block";
+        placeholder.innerHTML = `<strong>${p.name}</strong>Фото и описание появятся позже`;
         thumbs.style.display = "none";
+        document.getElementById("buy-tg-btn").style.display = "none";
       } else {
         wrap.classList.remove("is-empty");
         mainImg.style.display = "block";
         zoomBadge.style.display = "flex";
-        emptyBox.style.display = "none";
+        placeholder.style.display = "none";
         thumbs.style.display = "flex";
+        const msg = encodeURIComponent("Здравствуйте! Хочу купить изделие из Driftwood Studio: «" + p.name + "» (" + p.price + ").");
+        document.getElementById("buy-tg-btn").href = TG_URL + TG + "?text=" + msg;
+
         p.images.forEach((src, i) => {
           const b = document.createElement("button");
           b.type = "button";
@@ -999,60 +1408,59 @@
           b.onclick = () => setActivePhoto(i);
           thumbs.appendChild(b);
         });
-        setActivePhoto(0);
+        setActivePhoto(initialPhoto < p.images.length ? initialPhoto : 0);
+        if (detailOpen) {
+          document.getElementById("buy-tg-btn").style.display = "inline-flex";
+        }
       }
-
-      applyDetailUI();
-      applyTradeUI();
       renderCollections();
     }
 
-    function showDetailView(push = false) {
+    function showDetailView() {
       const savedY = window.scrollY;
-      detailOpen = true;
-      applyDetailUI();
-      keepScrollPosition(savedY);
-      if (push) pushNavState();
+      applyDetailState(true);
+      window.scrollTo(0, savedY);
+      requestAnimationFrame(() => window.scrollTo(0, savedY));
+      recordStep();
     }
 
-    function showSummaryView(push = false) {
+    function showSummaryView() {
       const savedY = window.scrollY;
-      detailOpen = false;
-      applyDetailUI();
-      keepScrollPosition(savedY);
-      if (push) pushNavState();
+      applyDetailState(false);
+      window.scrollTo(0, savedY);
+      requestAnimationFrame(() => window.scrollTo(0, savedY));
+      recordStep();
     }
 
-    function nextProduct(push = false) {
-      const current = filtered[idx];
-      if (current) {
-        curCol = current.collection;
-        filtered = products.filter((p) => p.collection === curCol);
-        const foundIdx = filtered.indexOf(current);
-        idx = foundIdx >= 0 ? foundIdx : 0;
-      }
+    function nextProduct() {
       if (filtered.length <= 1) return;
-      const titleEl = document.getElementById("product-title");
-      const beforeTop = titleEl.getBoundingClientRect().top;
+      const keepDetails = detailOpen;
+      const anchorTop = document.getElementById("product-title").getBoundingClientRect().top;
       let nextIdx = idx;
       while (nextIdx === idx) {
         nextIdx = Math.floor(Math.random() * filtered.length);
       }
       idx = nextIdx;
-      renderProduct();
+      renderProduct(0);
+      applyDetailState(keepDetails);
+      const newTop = document.getElementById("product-title").getBoundingClientRect().top;
+      const delta = newTop - anchorTop;
+      if (Math.abs(delta) > 0.5) {
+        window.scrollBy(0, delta);
+      }
       requestAnimationFrame(() => {
-        const afterTop = titleEl.getBoundingClientRect().top;
-        const delta = afterTop - beforeTop;
-        if (Math.abs(delta) > 1) {
-          window.scrollBy(0, delta);
+        const afterTop = document.getElementById("product-title").getBoundingClientRect().top;
+        const afterDelta = afterTop - anchorTop;
+        if (Math.abs(afterDelta) > 0.5) {
+          window.scrollBy(0, afterDelta);
         }
       });
-      if (push) pushNavState();
+      recordStep();
     }
 
     function updateLightboxView() {
       const p = filtered[idx];
-      if (!p || !p.images.length) return;
+      if (!p || p.empty) return;
       document.getElementById("lightbox-img").src = p.images[currentPhotoIdx];
       document.getElementById("lb-counter").textContent = `${currentPhotoIdx + 1} / ${p.images.length}`;
       const showNav = p.images.length > 1 ? "flex" : "none";
@@ -1060,91 +1468,34 @@
       document.getElementById("lb-next-btn").style.display = showNav;
     }
 
-    function openLightbox(push = false) {
+    function openLightbox() {
       const p = filtered[idx];
-      if (!p || p.empty || !p.images.length) return;
+      if (!p || p.empty) return;
       lightboxOpen = true;
       updateLightboxView();
       document.getElementById("lightbox-modal").classList.add("open");
-      if (push) pushNavState();
+      recordStep();
     }
 
     function stepLightbox(dir) {
       const p = filtered[idx];
-      if (!p || p.images.length <= 1) return;
+      if (!p || p.empty || p.images.length <= 1) return;
       setActivePhoto((currentPhotoIdx + dir + p.images.length) % p.images.length);
       updateLightboxView();
     }
 
-    function closeLightbox(push = false) {
+    function closeLightbox() {
       lightboxOpen = false;
       document.getElementById("lightbox-modal").classList.remove("open");
-      if (push) pushNavState();
+      recordStep();
     }
-
-    window.addEventListener("popstate", (e) => {
-      const st = e.state;
-      if (!st || st.dwRoot) {
-        openHomeScreen(false);
-        pulseFirstScreen();
-        needRearm = true;
-        return;
-      }
-      viewMode = st.viewMode || "home";
-      curCol = st.curCol || "";
-      tradeOpen = Boolean(st.tradeOpen);
-      detailOpen = Boolean(st.detailOpen);
-      lightboxOpen = Boolean(st.lightboxOpen);
-      if (typeof st.heroMobIdx === "number" && heroPicks[st.heroMobIdx]) {
-        heroMobIdx = st.heroMobIdx;
-      }
-
-      if (viewMode === "home") {
-        renderHero();
-        syncScreenVisibility();
-        applyDetailUI();
-        applyTradeUI();
-        renderCollections();
-      } else if (viewMode === "grid") {
-        openCollectionGrid(curCol || "Свет", false);
-        applyTradeUI();
-      } else {
-        filtered = products.filter((p) => p.collection === (curCol || "Свет"));
-        idx = typeof st.idx === "number" && filtered[st.idx] ? st.idx : 0;
-        syncScreenVisibility();
-        renderProduct();
-        if (typeof st.currentPhotoIdx === "number" && filtered[idx] && filtered[idx].images.length) {
-          setActivePhoto(st.currentPhotoIdx);
-        }
-      }
-
-      if (lightboxOpen && viewMode === "product" && filtered[idx] && filtered[idx].images.length) {
-        updateLightboxView();
-        document.getElementById("lightbox-modal").classList.add("open");
-      } else {
-        document.getElementById("lightbox-modal").classList.remove("open");
-      }
-    });
 
     document.addEventListener("keydown", (e) => {
       if (!document.getElementById("lightbox-modal").classList.contains("open")) return;
       if (e.key === "ArrowRight") stepLightbox(1);
       if (e.key === "ArrowLeft") stepLightbox(-1);
-      if (e.key === "Escape") closeLightbox(true);
+      if (e.key === "Escape") closeLightbox();
     });
-
-    let heroTouchStartX = 0;
-    const heroMobFrame = document.getElementById("hero-mob-frame");
-    heroMobFrame.addEventListener("touchstart", (e) => {
-      const t = e.changedTouches.item(0);
-      if (t) heroTouchStartX = t.clientX;
-    }, { passive: true });
-    heroMobFrame.addEventListener("touchend", (e) => {
-      const t = e.changedTouches.item(0);
-      if (!t) return;
-      const diff = t.clientX - heroTouchStartX;
-      if (Math.abs(diff) > 40) stepHeroMobile(diff < 0 ? 1 : -1);
-    }, { passive: true });
 
     let touchStartX = 0;
     const swipeArea = document.getElementById("lb-swipe-area");
@@ -1159,11 +1510,7 @@
       if (Math.abs(diff) > 40) stepLightbox(diff < 0 ? 1 : -1);
     }, { passive: true });
 
-    pickHeroItems();
     renderHero();
-    syncScreenVisibility();
-    applyDetailUI();
-    applyTradeUI();
     renderCollections();
     initHistoryBarrier();
   </script>
