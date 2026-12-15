@@ -107,6 +107,20 @@
       flex-wrap: nowrap;
     }
 
+    /* В карточке предмета кнопки коллекций переносятся в правую колонку и выравниваются по верхнему краю заглавного фото */
+    body.is-product .top-collections-nav {
+      display: none;
+    }
+
+    .product-collections-nav {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 0 0 18px;
+      padding: 0;
+    }
+
     .glass-btn {
       appearance: none;
       border: 1px solid var(--glass-border);
@@ -397,6 +411,8 @@
       display: flex;
       flex-direction: column;
       align-items: flex-start;
+      padding-top: 0;
+      margin-top: 0;
     }
 
     .product-top-nav {
@@ -560,7 +576,9 @@
         font-size: 14px;
       }
 
-      .top-collections-nav {
+      .top-collections-nav,
+      body.is-product .top-collections-nav {
+        display: flex;
         width: 100%;
         padding-top: 2px;
         padding-left: 8px;
@@ -568,6 +586,10 @@
         scrollbar-width: none;
         -ms-overflow-style: none;
         gap: 8px;
+      }
+
+      .product-collections-nav {
+        display: none;
       }
 
       .top-collections-nav::-webkit-scrollbar {
@@ -720,7 +742,7 @@
     }
   </style>
 </head>
-<body class="is-home" data-build="v42">
+<body class="is-home" data-build="v43">
   <header id="app-header">
     <div class="brand-block">
       <a href="#home" id="brand-home-link" class="brand-title">Driftwood Studio</a>
@@ -761,6 +783,7 @@
         </div>
 
         <div class="product-info-col">
+          <nav id="product-collections-nav" class="product-collections-nav" aria-label="Коллекции"></nav>
           <div class="product-top-nav">
             <button type="button" id="product-back-btn" class="back-link">← К коллекции</button>
           </div>
@@ -919,9 +942,9 @@
       document.body.classList.toggle("is-product", viewMode === "product");
     }
 
-    function renderTopNav() {
-      const nav = document.getElementById("top-collections-nav");
-      nav.innerHTML = "";
+    function fillCollectionsNav(container) {
+      if (!container) return;
+      container.innerHTML = "";
       COLLECTIONS.forEach((col) => {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -933,8 +956,13 @@
         btn.addEventListener("click", () => {
           openCollection(col.id, true);
         });
-        nav.appendChild(btn);
+        container.appendChild(btn);
       });
+    }
+
+    function renderTopNav() {
+      fillCollectionsNav(document.getElementById("top-collections-nav"));
+      fillCollectionsNav(document.getElementById("product-collections-nav"));
     }
 
     function renderHero() {
@@ -1070,8 +1098,8 @@
       activeProductId = prodId;
       activeImageIndex = 0;
       syncBodyModeClass();
-      renderTopNav();
       renderProduct();
+      renderTopNav();
       if (shouldPush) pushState();
     }
 
@@ -1101,6 +1129,7 @@
       activeProductId = next.id;
       activeImageIndex = 0;
       renderProduct();
+      renderTopNav();
       pushState();
     });
 
@@ -1178,9 +1207,9 @@
       tradeOpen = Boolean(e.state.tradeOpen);
       document.getElementById("trade-panel").classList.toggle("is-open", tradeOpen);
       syncBodyModeClass();
-      renderTopNav();
       if (viewMode === "collection") renderCollection();
       if (viewMode === "product") renderProduct();
+      renderTopNav();
     });
 
     pickHeroItems();
