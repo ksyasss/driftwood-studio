@@ -6,7 +6,7 @@
   <title>Driftwood studio — Авторские предметы интерьера из дерева</title>
   <style>
     :root {
-      --bg: #FAF6F0;
+      --bg: #FCFBF9;
       --surface: #FFFFFF;
       --text: #2C221E;
       --muted: #6E5F56;
@@ -14,72 +14,7 @@
       --border: rgba(44, 34, 30, 0.14);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      background-color: #FAF6F0;
-      color: var(--text);
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-      line-height: 1.5;
-      position: relative;
-      overflow-x: hidden;
-    }
-
-    /* === ФОН: МЯГКИЕ РАССЕЯННЫЕ СВЕТОВЫЕ ОБЛАКА (ORGANIC MESH GRADIENT) === */
-    .ambient-bg {
-      position: fixed;
-      inset: 0;
-      z-index: -1;
-      pointer-events: none;
-      overflow: hidden;
-      background:
-        radial-gradient(circle at 18% 12%, rgba(235, 211, 182, 0.58) 0%, rgba(235, 211, 182, 0) 52%),
-        radial-gradient(circle at 84% 24%, rgba(244, 228, 206, 0.65) 0%, rgba(244, 228, 206, 0) 48%),
-        radial-gradient(circle at 72% 82%, rgba(224, 203, 180, 0.45) 0%, rgba(224, 203, 180, 0) 55%),
-        radial-gradient(circle at 15% 78%, rgba(238, 229, 218, 0.55) 0%, rgba(238, 229, 218, 0) 50%),
-        linear-gradient(160deg, #FDFBF8 0%, #F7EFE5 52%, #F1E5D6 100%);
-    }
-    .ambient-orb {
-      position: absolute;
-      border-radius: 50%;
-      filter: blur(70px);
-      opacity: 0.72;
-      will-change: transform;
-    }
-    .orb-1 {
-      width: 520px;
-      height: 520px;
-      top: -120px;
-      left: -100px;
-      background: radial-gradient(circle, rgba(228, 196, 158, 0.55) 0%, rgba(228, 196, 158, 0) 70%);
-      animation: floatSlow1 22s ease-in-out infinite alternate;
-    }
-    .orb-2 {
-      width: 480px;
-      height: 480px;
-      top: 28%;
-      right: -130px;
-      background: radial-gradient(circle, rgba(217, 188, 156, 0.42) 0%, rgba(217, 188, 156, 0) 70%);
-      animation: floatSlow2 26s ease-in-out infinite alternate;
-    }
-    .orb-3 {
-      width: 540px;
-      height: 540px;
-      bottom: -160px;
-      left: 18%;
-      background: radial-gradient(circle, rgba(233, 213, 188, 0.5) 0%, rgba(233, 213, 188, 0) 72%);
-      animation: floatSlow1 28s ease-in-out infinite alternate-reverse;
-    }
-    @keyframes floatSlow1 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(36px, 28px, 0) scale(1.06); }
-    }
-    @keyframes floatSlow2 {
-      0% { transform: translate3d(0, 0, 0) scale(1); }
-      100% { transform: translate3d(-32px, 34px, 0) scale(1.05); }
-    }
-
+    body { background: radial-gradient(circle at 50% 0%, #FFFFFF 0%, #FCFBF9 55%, #F3EFEA 100%); color: var(--text); font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; min-height: 100vh; display: flex; flex-direction: column; line-height: 1.5; }
     a { text-decoration: none; color: inherit; }
     header { padding: 44px 16px 36px; text-align: center; }
     header h1 { font-family: Georgia, serif; font-size: 44px; font-weight: 500; letter-spacing: 0.03em; line-height: 1.15; }
@@ -87,7 +22,7 @@
     main { width: 100%; max-width: 600px; margin: 0 auto; padding: 0 20px; flex: 1; transition: opacity 0.25s ease, transform 0.25s ease; }
     main.root-bounce { opacity: 0.45; transform: translateY(4px); }
     .gallery-row { display: flex; gap: 14px; align-items: flex-start; }
-    .main-img-wrap { flex: 1; aspect-ratio: 4/4.3; background: var(--surface); border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 10px 30px rgba(44,34,30,0.08); cursor: zoom-in; }
+    .main-img-wrap { flex: 1; aspect-ratio: 4/4.3; background: var(--surface); border-radius: 16px; overflow: hidden; position: relative; box-shadow: 0 6px 24px rgba(44,34,30,0.06); cursor: zoom-in; }
     .main-img-wrap img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .zoom-badge { position: absolute; right: 12px; bottom: 12px; width: 34px; height: 34px; border-radius: 50%; background: rgba(255,255,255,0.65); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid rgba(255,255,255,0.85); display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 12px rgba(44,34,30,0.1); pointer-events: none; }
     .thumbs-col { width: 96px; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
@@ -106,8 +41,8 @@
     .btn:active, .col-btn:active, .tg-pill:active { transform: scale(0.98); }
     .btn-primary { background: rgba(74, 50, 36, 0.85); color: #FCFBF9; border: 1px solid rgba(255, 255, 255, 0.35); box-shadow: 0 6px 20px rgba(74, 50, 36, 0.22), inset 0 1px 1px rgba(255, 255, 255, 0.38); }
     .btn-primary:hover { background: rgba(62, 41, 29, 0.94); transform: translateY(-1px); }
-    .btn-outline { background: rgba(255, 255, 255, 0.52); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 4px 16px rgba(44, 34, 30, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.95); }
-    .btn-outline:hover { background: rgba(255, 255, 255, 0.82); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
+    .btn-outline { background: rgba(255, 255, 255, 0.55); color: var(--text); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 16px rgba(44, 34, 30, 0.07), inset 0 1px 1px rgba(255, 255, 255, 0.95); }
+    .btn-outline:hover { background: rgba(255, 255, 255, 0.85); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
 
     .detail-price-row { display: flex; align-items: center; gap: 18px; margin-top: 12px; flex-wrap: wrap; }
     .detail-price-big { font-size: 22px; font-weight: 500; }
@@ -132,8 +67,8 @@
     .collections-sec { margin-top: 44px; text-align: left; }
     .collections-sec h3 { font-family: Georgia, serif; font-size: 21px; font-weight: 500; margin-bottom: 14px; }
     .collections-list { display: flex; flex-wrap: wrap; gap: 10px; }
-    .col-btn { padding: 9px 20px; border-radius: 999px; background: rgba(255, 255, 255, 0.52); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95); color: var(--text); font-size: 13.5px; cursor: pointer; transition: all 0.25s ease; }
-    .col-btn:hover { background: rgba(255, 255, 255, 0.82); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
+    .col-btn { padding: 9px 20px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95); color: var(--text); font-size: 13.5px; cursor: pointer; transition: all 0.25s ease; }
+    .col-btn:hover { background: rgba(255, 255, 255, 0.85); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
     .col-btn.active { background: rgba(74, 50, 36, 0.85); color: #FCFBF9; border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 6px 18px rgba(74, 50, 36, 0.22); }
 
     footer { margin-top: 64px; padding: 28px 16px 36px; border-top: 1px solid rgba(44,34,30,0.08); text-align: center; font-size: 12px; color: var(--muted); }
@@ -144,8 +79,8 @@
     .f-line { display: inline; }
     .f-dot { display: inline; }
 
-    .tg-pill { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 10px 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.52); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.88); box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95); color: var(--text); font-size: 13px; font-weight: 500; transition: 0.25s; }
-    .tg-pill:hover { background: rgba(255, 255, 255, 0.85); transform: translateY(-1px); }
+    .tg-pill { display: inline-flex; align-items: center; gap: 7px; margin-top: 16px; padding: 10px 22px; border-radius: 999px; background: rgba(255, 255, 255, 0.55); backdrop-filter: blur(12px) saturate(140%); -webkit-backdrop-filter: blur(12px) saturate(140%); border: 1px solid rgba(255, 255, 255, 0.9); box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95); color: var(--text); font-size: 13px; font-weight: 500; transition: 0.25s; }
+    .tg-pill:hover { background: rgba(255, 255, 255, 0.88); transform: translateY(-1px); }
 
     @media (max-width: 768px) {
       .f-line { display: block; }
@@ -176,14 +111,8 @@
   </style>
 </head>
 <body>
-  <div class="ambient-bg" aria-hidden="true">
-    <div class="ambient-orb orb-1"></div>
-    <div class="ambient-orb orb-2"></div>
-    <div class="ambient-orb orb-3"></div>
-  </div>
-
   <header>
-    <a href="#home" onclick="resetToAll(); return false;">
+    <a href="#" onclick="resetToAll(); return false;">
       <h1>Driftwood studio</h1>
       <p>Авторские предметы интерьера из дерева</p>
     </a>
@@ -310,11 +239,12 @@
     let curCol = "Все работы", filtered = [...products], idx = 0, currentPhotoIdx = 0;
     document.getElementById("footer-tg").href = TG_URL + TG;
 
+    /* === УСИЛЕННАЯ ЗАЩИТА НА ПЕРВОМ ЭКРАНЕ И ЦЕПОЧКА «НАЗАД» (ANDROID / IPHONE) === */
+    let stepCounter = 0;
     let isRestoringHistory = false;
-    let navSeq = 0;
-    let guardCycle = 0;
+    let guardArmed = false;
 
-    function getSnapshot() {
+    function getSnapshot(isRoot = false) {
       const isGrid = document.getElementById("collection-screen").style.display === "block";
       const isDetail = document.getElementById("detail-view").style.display === "block";
       const isLb = document.getElementById("lightbox-modal").classList.contains("open");
@@ -323,6 +253,8 @@
       else if (isDetail) view = "detail";
       return {
         dwApp: true,
+        isRoot: isRoot,
+        step: stepCounter,
         curCol: curCol,
         idx: idx,
         photoIdx: currentPhotoIdx,
@@ -331,33 +263,37 @@
       };
     }
 
+    function armRootBuffer() {
+      if (guardArmed) return;
+      guardArmed = true;
+      const rootSnap = getSnapshot(true);
+      history.replaceState(rootSnap, "", "#home");
+      history.pushState(rootSnap, "", "#guard1");
+      stepCounter = 1;
+      history.pushState(getSnapshot(false), "", "#s1");
+    }
+
+    function ensureSentinelBuffer() {
+      const rootSnap = getSnapshot(true);
+      history.replaceState(rootSnap, "", "#home");
+      history.pushState(rootSnap, "", "#guard1");
+      stepCounter = 1;
+      history.pushState(getSnapshot(false), "", "#s1");
+    }
+
     function pushNavState() {
       if (isRestoringHistory) return;
-      navSeq += 1;
-      history.pushState(getSnapshot(), "", "#v" + navSeq);
+      if (!guardArmed) armRootBuffer();
+      stepCounter += 1;
+      const snap = getSnapshot(false);
+      history.pushState(snap, "", "#s" + stepCounter);
     }
 
     function triggerRootRefreshFeedback() {
       const mainEl = document.getElementById("app-main");
-      mainEl.classList.remove("root-bounce");
-      void mainEl.offsetWidth;
       mainEl.classList.add("root-bounce");
       window.scrollTo({ top: 0, behavior: "smooth" });
       setTimeout(() => mainEl.classList.remove("root-bounce"), 260);
-    }
-
-    function resetRootState() {
-      isRestoringHistory = true;
-      curCol = "Все работы";
-      filtered = [...products];
-      idx = 0;
-      document.getElementById("lightbox-modal").classList.remove("open");
-      document.getElementById("collection-screen").style.display = "none";
-      document.getElementById("product-screen").style.display = "block";
-      document.getElementById("detail-view").style.display = "none";
-      document.getElementById("summary-view").style.display = "block";
-      renderProduct();
-      isRestoringHistory = false;
     }
 
     function applySnapshot(snap) {
@@ -392,24 +328,32 @@
       isRestoringHistory = false;
     }
 
-    function buildHashGuard() {
-      guardCycle += 1;
+    function resetRootState() {
       isRestoringHistory = true;
-      history.replaceState({ dwRoot: true }, "", "#home-" + guardCycle);
-      location.hash = "start-" + guardCycle;
-      history.replaceState({ dwGuard: true }, "", "#start-" + guardCycle);
+      curCol = "Все работы";
+      filtered = [...products];
+      idx = 0;
+      document.getElementById("lightbox-modal").classList.remove("open");
+      document.getElementById("collection-screen").style.display = "none";
+      document.getElementById("product-screen").style.display = "block";
+      document.getElementById("detail-view").style.display = "none";
+      document.getElementById("summary-view").style.display = "block";
+      renderProduct();
       isRestoringHistory = false;
     }
 
-    buildHashGuard();
+    ["pointerdown", "touchstart", "keydown"].forEach(evt => {
+      window.addEventListener(evt, () => {
+        if (!guardArmed) armRootBuffer();
+      }, { once: true, passive: true });
+    });
 
     window.addEventListener("popstate", (e) => {
-      if (isRestoringHistory) return;
       const state = e.state;
-      if (!state || !state.dwApp) {
+      if (!state || !state.dwApp || state.isRoot) {
         resetRootState();
+        ensureSentinelBuffer();
         triggerRootRefreshFeedback();
-        buildHashGuard();
         return;
       }
       applySnapshot(state);
@@ -578,6 +522,7 @@
     swipeArea.addEventListener("touchend", (e) => { const t = e.changedTouches.item(0); if (!t) return; const diff = t.clientX - touchStartX; if (Math.abs(diff) > 40) stepLightbox(diff < 0 ? 1 : -1); }, { passive: true });
 
     renderProduct();
+    armRootBuffer();
   </script>
 </body>
 </html>
