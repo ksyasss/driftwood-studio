@@ -719,36 +719,37 @@
       cursor: pointer;
     }
 
-    /* Прежний подвал: 4 строки на телефоне, кнопка Telegram и копирайт О. В. Соболюк */
-    footer.site-footer {
-      width: 100%;
-      max-width: 600px;
-      margin: 0 auto;
-      padding: 26px 20px 38px;
-      border-top: 1px solid var(--line);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-      gap: 12px;
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--text-muted);
+    /* Прежний подвал: линия на всю ширину, кнопка Telegram, 4 строки на телефоне и копирайт О. В. Соболюк */
+    footer#app-footer.site-footer {
+      width: 100% !important;
+      max-width: none !important;
+      margin: 0 !important;
+      padding: 26px var(--side-pad) 38px !important;
+      border-top: 1px solid var(--line) !important;
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      justify-content: center !important;
+      text-align: center !important;
+      gap: 12px !important;
+      font-size: 13px !important;
+      line-height: 1.5 !important;
+      color: var(--text-muted) !important;
     }
 
-    .footer-tg-btn {
+    footer#app-footer .footer-tg-btn {
       margin-bottom: 4px;
     }
 
-    .footer-lines {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
+    footer#app-footer .footer-lines {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: center !important;
+      gap: 4px !important;
     }
   </style>
 </head>
-<body class="is-home" data-build="v45">
+<body class="is-home" data-build="v46">
   <header id="app-header">
     <div class="brand-block">
       <a href="#home" id="brand-home-link" class="brand-title">Driftwood Studio</a>
@@ -830,7 +831,7 @@
     </div>
   </main>
 
-  <footer class="site-footer">
+  <footer id="app-footer" class="site-footer">
     <a class="glass-btn footer-tg-btn" href="https://t.me/astra_in_space" target="_blank" rel="noopener noreferrer">Telegram</a>
     <div class="footer-lines">
       <span>Driftwood Studio</span>
