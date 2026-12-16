@@ -719,42 +719,36 @@
       cursor: pointer;
     }
 
+    /* Прежний подвал: 4 строки на телефоне, кнопка Telegram и копирайт О. В. Соболюк */
     footer.site-footer {
       width: 100%;
-      padding: 26px var(--side-pad) 34px;
+      max-width: 600px;
+      margin: 0 auto;
+      padding: 26px 20px 38px;
       border-top: 1px solid var(--line);
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
+      text-align: center;
+      gap: 12px;
       font-size: 13px;
+      line-height: 1.5;
       color: var(--text-muted);
     }
 
-    .footer-meta {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px 18px;
+    .footer-tg-btn {
+      margin-bottom: 4px;
     }
 
-    @media (max-width: 768px) {
-      footer.site-footer {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 10px;
-      }
-
-      .footer-meta {
-        flex-direction: column;
-        align-items: flex-start;
-        gap: 6px;
-      }
+    .footer-lines {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
     }
   </style>
 </head>
-<body class="is-home" data-build="v44">
+<body class="is-home" data-build="v45">
   <header id="app-header">
     <div class="brand-block">
       <a href="#home" id="brand-home-link" class="brand-title">Driftwood Studio</a>
@@ -837,12 +831,13 @@
   </main>
 
   <footer class="site-footer">
-    <div class="footer-meta">
-      <span>© О. В. Соболюк · Driftwood Studio</span>
-      <span>Ручная работа из природного дерева</span>
-      <span>Единственный экземпляр</span>
+    <a class="glass-btn footer-tg-btn" href="https://t.me/astra_in_space" target="_blank" rel="noopener noreferrer">Telegram</a>
+    <div class="footer-lines">
+      <span>Driftwood Studio</span>
+      <span>Авторские предметы интерьера из дерева</span>
+      <span>© О. В. Соболюк, 2026</span>
+      <span>Все права защищены (ГК РФ)</span>
     </div>
-    <a class="glass-btn" href="https://t.me/astra_in_space" target="_blank" rel="noopener noreferrer">Telegram мастерской</a>
   </footer>
 
   <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-label="Увеличенное фото">
