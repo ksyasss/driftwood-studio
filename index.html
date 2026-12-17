@@ -258,7 +258,7 @@
     .col-btn:hover { background: rgba(255, 255, 255, 0.85); border-color: rgba(74, 50, 36, 0.25); transform: translateY(-1px); }
     .col-btn.active { background: rgba(74, 50, 36, 0.85); color: #FCFBF9; border-color: rgba(255, 255, 255, 0.35); box-shadow: 0 6px 18px rgba(74, 50, 36, 0.22); }
 
-    .trade-sec { margin-top: 26px; text-align: left; }
+    .trade-sec { margin-top: 28px; text-align: left; }
     .trade-trigger {
       background: none;
       border: none;
@@ -286,31 +286,31 @@
     }
     .trade-panel-inner { overflow: hidden; }
     .trade-card {
-      padding: 20px;
+      padding: 18px 20px;
       border-radius: 16px;
       background: rgba(255, 255, 255, 0.56);
-      backdrop-filter: blur(14px) saturate(140%);
-      -webkit-backdrop-filter: blur(14px) saturate(140%);
+      backdrop-filter: blur(12px) saturate(140%);
+      -webkit-backdrop-filter: blur(12px) saturate(140%);
       border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 6px 22px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
+      box-shadow: 0 4px 16px rgba(44, 34, 30, 0.06), inset 0 1px 1px rgba(255, 255, 255, 0.95);
     }
     .trade-card h4 {
       font-family: Georgia, serif;
       font-size: 19px;
       font-weight: 500;
-      margin-bottom: 8px;
       color: var(--text);
+      margin-bottom: 8px;
     }
     .trade-card p {
       font-size: 14px;
       line-height: 1.58;
       color: var(--text);
-      margin-bottom: 16px;
     }
     .trade-actions {
       display: flex;
       align-items: center;
       gap: 16px;
+      margin-top: 16px;
       flex-wrap: wrap;
     }
     .trade-actions .back-link { margin-top: 0; }
@@ -497,7 +497,7 @@
     </section>
 
     <section class="trade-sec">
-      <button type="button" id="trade-trigger-btn" class="trade-trigger" onclick="toggleTradePanel(true)">Комплектация интерьеров</button>
+      <button type="button" id="trade-toggle-btn" class="trade-trigger" onclick="toggleTradePanel(true)">Комплектация интерьеров</button>
       <div id="trade-panel" class="trade-panel" aria-hidden="true">
         <div class="trade-panel-inner">
           <div class="trade-card">
@@ -505,7 +505,7 @@
             <p>Подбираем пары и малые серии светильников и скульптур из дерева под частные интерьеры, кофейни и бутик-отели. Адаптируем высоту, оттенок обжига, длину шнура и тип подключения (под розетку или скрытый вывод в стене). Пришлите фото пространства или размеры — покажем подходящие заготовки из мастерской.</p>
             <div class="trade-actions">
               <a id="trade-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить проект в Telegram</a>
-              <span class="back-link" onclick="setTradeOpen(false, true)">Свернуть</span>
+              <span class="back-link" onclick="toggleTradePanel(true)">Свернуть</span>
             </div>
           </div>
         </div>
@@ -616,7 +616,9 @@
     let barrierSeq = 0;
 
     document.getElementById("footer-tg").href = TG_URL + TG;
-    const tradeMsg = encodeURIComponent("Здравствуйте! Интересует комплектация интерьера изделиями Driftwood Studio. Город: , количество предметов: , желаемые размеры: , сроки: ");
+    const tradeMsg = encodeURIComponent(
+      "Здравствуйте! Интересует комплектация интерьера от Driftwood Studio. Город: ___. Количество предметов: ___. Желаемые размеры и сроки: ___."
+    );
     document.getElementById("trade-tg-btn").href = TG_URL + TG + "?text=" + tradeMsg;
 
     function snapshotState() {
@@ -693,21 +695,17 @@
       }
     }
 
-    function setTradeOpen(open, push = false) {
-      const savedY = window.scrollY;
-      tradeOpen = Boolean(open);
-      applyTradeUI();
-      keepScrollPosition(savedY);
-      if (push) pushNavState();
-    }
-
-    function toggleTradePanel(push = false) {
-      setTradeOpen(!tradeOpen, push);
-    }
-
     function keepScrollPosition(savedY) {
       window.scrollTo(0, savedY);
       requestAnimationFrame(() => window.scrollTo(0, savedY));
+    }
+
+    function toggleTradePanel(push = false) {
+      const savedY = window.scrollY;
+      tradeOpen = !tradeOpen;
+      applyTradeUI();
+      keepScrollPosition(savedY);
+      if (push) pushNavState();
     }
 
     function renderCollections() {
