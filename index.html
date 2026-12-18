@@ -156,8 +156,7 @@
     .collection-link { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--text); }
     .product-price { font-size: 18px; font-weight: 500; margin-top: 10px; }
     .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; align-items: center; }
-
-    .btn {
+.btn {
       padding: 11px 28px;
       border-radius: 999px;
       font-size: 14px;
@@ -314,214 +313,12 @@
       flex-wrap: wrap;
     }
     .trade-actions .back-link { margin-top: 0; }
-
-    footer {
-      margin-top: 64px;
-      padding: 28px 16px 36px;
-      border-top: 1px solid rgba(44, 34, 30, 0.08);
-      text-align: center;
-      font-size: 12px;
-      color: var(--muted);
-    }
-    .footer-meta { max-width: 540px; margin: 0 auto; }
-    .footer-main { font-weight: 500; color: var(--text); margin-bottom: 6px; }
-    .footer-sub { font-size: 11px; opacity: 0.85; }
-    .f-sep::after { content: " "; }
-    .tg-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 7px;
-      margin-top: 14px;
-      padding: 8px 18px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.55);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.9);
-      box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 500;
-      transition: 0.25s;
-    }
-    .tg-pill:hover { background: rgba(255, 255, 255, 0.88); transform: translateY(-1px); }
-    .footer-legal {
-      max-width: 540px;
-      margin: 14px auto 0;
-      font-size: 9.5px;
-      line-height: 1.45;
-      color: var(--muted);
-      opacity: 0.78;
-    }
-
-    @media (max-width: 768px) {
-      .f-line { display: block; }
-      .f-sep { display: none; }
-    }
-    @media (max-width: 540px) {
-      header { padding: 28px 20px 24px; }
-      header h1 { font-size: 32px; }
-      header p { padding-left: 8px; }
-      .gallery-row { gap: 10px; }
-      .thumbs-col { width: 72px; gap: 8px; }
-      .thumb-btn { width: 72px; height: 72px; border-radius: 10px; }
-      .col-grid { grid-template-columns: repeat(2, 1fr); gap: 14px 10px; }
-    }
-
-    .modal-bg { position: fixed; inset: 0; background: rgba(20, 12, 9, 0.85); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
-    .modal-bg.open { display: flex; }
-    .lb-wrap { position: relative; display: flex; align-items: center; justify-content: center; max-width: 94vw; max-height: 90vh; user-select: none; touch-action: pan-y; }
-    .lightbox-img { max-width: calc(100vw - 150px); max-height: 82vh; border-radius: 12px; display: block; }
-    .lb-nav {
-      position: absolute;
-      top: 50%;
-      transform: translateY(-50%);
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      color: #FFFFFF;
-      font-size: 22px;
-      cursor: pointer;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      z-index: 110;
-      transition: 0.2s;
-    }
-    .lb-nav:hover { background: rgba(255, 255, 255, 0.48); transform: translateY(-50%) scale(1.06); }
-    .lb-prev { left: -58px; }
-    .lb-next { right: -58px; }
-    .lb-close {
-      position: fixed;
-      top: 18px;
-      right: 20px;
-      width: 40px;
-      height: 40px;
-      border-radius: 50%;
-      background: rgba(255, 255, 255, 0.28);
-      backdrop-filter: blur(12px);
-      -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.5);
-      color: #FFFFFF;
-      font-size: 18px;
-      cursor: pointer;
-      z-index: 110;
-    }
-    .lb-counter {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: rgba(20, 12, 9, 0.55);
-      backdrop-filter: blur(10px);
-      color: #FCFBF9;
-      padding: 5px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-    }
-    @media (max-width: 680px) {
-      .lightbox-img { max-width: 92vw; }
-      .lb-prev { left: 12px; }
-      .lb-next { right: 12px; }
-      .lb-nav { width: 38px; height: 38px; font-size: 20px; }
-    }
-  </style>
-</head>
-<body>
-  <header>
-    <a href="javascript:void(0)" onclick="resetToAll(true); return false;">
-      <h1>Driftwood Studio</h1>
-      <p>Авторские предметы интерьера из дерева</p>
-    </a>
-  </header>
-
-  <main id="app-main">
-    <div id="product-screen">
-      <div class="gallery-row">
-        <div id="main-img-wrap" class="main-img-wrap" onclick="openLightbox(true)">
-          <img id="main-image" src="" alt="" />
-          <div id="empty-slot-box" class="empty-slot-placeholder" style="display: none;">
-            <strong id="empty-slot-label"></strong>
-            <span>Фото и описание скоро появятся</span>
-          </div>
-          <div id="zoom-badge" class="zoom-badge">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-              <circle cx="11" cy="11" r="8"></circle>
-              <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            </svg>
-          </div>
-        </div>
-        <div id="thumbnails" class="thumbs-col"></div>
-      </div>
-
-      <div class="product-info">
-        <h2 id="product-title" class="product-title"></h2>
-        <div class="product-collection-line">
-          Коллекция: <span id="product-collection" class="collection-link" onclick="openCollectionGrid(filtered[idx].collection, true)"></span>
-        </div>
-        <div id="product-price" class="product-price"></div>
-        <div class="actions">
-          <button type="button" id="detail-toggle-btn" class="btn btn-primary" onclick="showDetailView(true)">Детальнее</button>
-          <a id="buy-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="display: none;">Хочу купить</a>
-          <button type="button" class="btn btn-outline" onclick="nextProduct(true)">Хочу ещё...</button>
-        </div>
-
-        <div id="detail-panel" class="detail-panel" aria-hidden="true">
-          <div class="detail-panel-inner">
-            <div class="detail-sections">
-              <div><div class="detail-label">Легенда</div><p id="detail-legend" class="detail-legend"></p></div>
-              <div><div class="detail-label">Материалы</div><p id="detail-materials" class="detail-text"></p></div>
-              <div><div class="detail-label">Размер</div><p id="detail-size" class="detail-text"></p></div>
-            </div>
-            <span class="back-link" onclick="showSummaryView(true)">Свернуть описание</span>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div id="collection-screen" style="display: none;">
-      <div class="col-grid-header">
-        <h2 id="grid-col-title" class="col-grid-title"></h2>
-        <span class="back-link" style="margin-top:0;" onclick="resetToAll(true)">← Все работы</span>
-      </div>
-      <div id="collection-grid" class="col-grid"></div>
-    </div>
-
-    <section class="collections-sec">
-      <h3>Коллекции</h3>
-      <div id="collections-list" class="collections-list"></div>
-    </section>
-
-    <section class="trade-sec">
-      <button type="button" id="trade-toggle-btn" class="trade-trigger" onclick="toggleTradePanel(true)">Комплектация интерьеров</button>
-      <div id="trade-panel" class="trade-panel" aria-hidden="true">
-        <div class="trade-panel-inner">
-          <div class="trade-card">
-            <h4>Комплектация интерьеров</h4>
-            <p>Подбираем пары и малые серии светильников и скульптур из дерева под частные интерьеры, кофейни и бутик-отели. Адаптируем высоту, оттенок обжига, длину шнура и тип подключения (под розетку или скрытый вывод в стене). Пришлите фото пространства или размеры — покажем подходящие заготовки из мастерской.</p>
-            <div class="trade-actions">
-              <a id="trade-tg-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary">Обсудить проект в Telegram</a>
-              <span class="back-link" onclick="toggleTradePanel(true)">Свернуть</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="footer-meta">
-      <p class="footer-main"><span class="f-line">2026 Driftwood Studio</span><span class="f-sep"></span><span class="f-line">Авторские предметы интерьера из дерева</span></p>
-      <p class="footer-sub"><span class="f-line">Все изделия выполнены вручную</span><span class="f-sep"></span><span class="f-line">в единственном экземпляре или малыми сериями</span></p>
-    </div>
-    <a id="footer-tg" href="#" target="_blank" rel="noopener noreferrer" class="tg-pill">Telegram @astra_in_space</a>
-    <p class="footer-legal">Авторское право на все материалы этого сайта принадлежит О. В. Соболюк, если не указано иное,<br />и охраняется в соответствии с Гражданским кодексом РФ.</p>
-  </footer>
-
+.site-bottom {
+  margin-top: 60px;
+  padding: 26px 16px 34px;
+  text-align: center;
+  font-size: 12px;
+}
   <div id="lightbox-modal" class="modal-bg" onclick="if(event.target===this) closeLightbox(true)">
     <button type="button" class="lb-close" onclick="closeLightbox(true)">✕</button>
     <div class="lb-wrap" id="lb-swipe-area">
@@ -798,7 +595,6 @@
       const zoomBadge = document.getElementById("zoom-badge");
       const thumbs = document.getElementById("thumbnails");
       thumbs.innerHTML = "";
-
       if (p.empty || !p.images.length) {
         wrap.classList.add("is-empty");
         mainImg.style.display = "none";
@@ -846,13 +642,11 @@
 
     function nextProduct(push = false) {
       const current = filtered[idx];
-      if (current) {
-        curCol = current.collection;
-        filtered = products.filter((p) => p.collection === curCol);
-        const foundIdx = filtered.indexOf(current);
-        idx = foundIdx >= 0 ? foundIdx : 0;
-      }
+      filtered = products.slice();
       if (filtered.length <= 1) return;
+      const foundIdx = current ? filtered.indexOf(current) : -1;
+      idx = foundIdx >= 0 ? foundIdx : 0;
+
       const titleEl = document.getElementById("product-title");
       const beforeTop = titleEl.getBoundingClientRect().top;
       let nextIdx = idx;
@@ -860,6 +654,7 @@
         nextIdx = Math.floor(Math.random() * filtered.length);
       }
       idx = nextIdx;
+      curCol = filtered[idx].collection;
       renderProduct();
       requestAnimationFrame(() => {
         const afterTop = titleEl.getBoundingClientRect().top;
