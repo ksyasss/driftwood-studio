@@ -56,6 +56,7 @@
       font-weight: 500;
       letter-spacing: 0.03em;
       line-height: 1.15;
+      cursor: pointer;
     }
     header p {
       font-family: Georgia, serif;
@@ -133,6 +134,8 @@
       justify-content: center;
       box-shadow: 0 4px 12px rgba(44, 34, 30, 0.1);
       pointer-events: none;
+      font-size: 14px;
+      color: var(--text);
     }
     .thumbs-col { width: 96px; display: flex; flex-direction: column; gap: 12px; flex-shrink: 0; }
     .thumb-btn {
@@ -156,7 +159,7 @@
     .collection-link { text-decoration: underline; text-underline-offset: 3px; cursor: pointer; color: var(--text); }
     .product-price { font-size: 18px; font-weight: 500; margin-top: 10px; }
     .actions { display: flex; gap: 12px; margin-top: 20px; flex-wrap: wrap; align-items: center; }
-.btn {
+    .btn {
       padding: 11px 28px;
       border-radius: 999px;
       font-size: 14px;
@@ -313,22 +316,132 @@
       flex-wrap: wrap;
     }
     .trade-actions .back-link { margin-top: 0; }
-.site-bottom {
-  margin-top: 60px;
-  padding: 26px 16px 34px;
-  text-align: center;
-  font-size: 12px;
-}
-  <div id="lightbox-modal" class="modal-bg" onclick="if(event.target===this) closeLightbox(true)">
-    <button type="button" class="lb-close" onclick="closeLightbox(true)">✕</button>
-    <div class="lb-wrap" id="lb-swipe-area">
-      <button type="button" id="lb-prev-btn" class="lb-nav lb-prev" onclick="stepLightbox(-1)">‹</button>
-      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
-      <button type="button" id="lb-next-btn" class="lb-nav lb-next" onclick="stepLightbox(1)">›</button>
-    </div>
-    <div id="lb-counter" class="lb-counter"></div>
-  </div>
 
+    .site-bottom {
+      margin-top: 60px;
+      padding: 26px 16px 34px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .tg-pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 8px 18px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.58);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 4px 14px rgba(44, 34, 30, 0.06);
+      color: var(--text);
+      font-size: 12.5px;
+      transition: all 0.2s ease;
+    }
+    .tg-pill:hover { background: rgba(255, 255, 255, 0.88); }
+
+    .modal-bg {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      flex-direction: column;
+      padding: 24px 16px;
+      background: rgba(24, 18, 15, 0.86);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .modal-bg.open { display: flex; }
+    .lb-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      max-width: 92vw;
+      max-height: 82vh;
+    }
+    .lightbox-img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 14px;
+      object-fit: contain;
+      display: block;
+    }
+    .lb-close, .lb-nav {
+      border: none;
+      border-radius: 50%;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #FCFBF9;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+    }
+    .lb-close { position: fixed; top: 18px; right: 18px; }
+    .lb-nav { position: absolute; top: 50%; transform: translateY(-50%); }
+    .lb-prev { left: 12px; }
+    .lb-next { right: 12px; }
+    .lb-counter { color: rgba(252, 251, 249, 0.85); font-size: 13px; margin-top: 12px; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1 onclick="resetToAll(true)">Driftwood Studio</h1>
+    <p>Авторские предметы интерьера из дерева</p>
+  </header>
+
+  <main id="app-main">
+    <section id="product-screen">
+      <div class="gallery-row">
+        <div id="main-img-wrap" class="main-img-wrap" onclick="openLightbox(true)">
+          <img id="main-image" src="" alt="" />
+          <div id="empty-slot-box" class="empty-slot-placeholder" style="display: none;">
+            <strong id="empty-slot-label">Слот</strong>
+            Фото появится позже
+          </div>
+          <div id="zoom-badge" class="zoom-badge">+</div>
+        </div>
+        <div id="thumbnails" class="thumbs-col"></div>
+      </div>
+
+      <div class="product-info">
+        <h2 id="product-title" class="product-title"></h2>
+        <div class="product-collection-line">
+          Коллекция:
+          <span id="product-collection" class="collection-link" onclick="openCollectionGrid(curCol, true)"></span>
+        </div>
+        <div id="product-price" class="product-price"></div>
+
+        <div class="actions">
+          <button id="detail-toggle-btn" type="button" class="btn btn-primary" onclick="showDetailView(true)">Подробнее</button>
+          <a id="buy-tg-btn" class="btn btn-primary" target="_blank" rel="noopener noreferrer" style="display: none;">Купить в Telegram</a>
+          <button type="button" class="btn btn-outline" onclick="nextProduct(true)">Хочу ещё</button>
+        </div>
+
+        <div id="detail-panel" class="detail-panel" aria-hidden="true">
+          <div class="detail-panel-inner">
+            <div class="detail-sections">
+              <div>
+                <div class="detail-label">История</div>
+                <p id="detail-legend" class="detail-legend"></p>
+              </div>
+              <div>
+                <div class="detail-label">Материалы</div>
+                <p id="detail-materials" class="detail-text"></p>
+              </div>
+              <div>
+                <div class="detail-label">Размеры</div>
+                <p id="detail-size" class="detail-text"></p>
+              </div>
+            </div>
+            <span class="back-link" onclick="showSummaryView(true)">Свернуть описание</span>
+          </div>
+        </div>
+      </div>
   <script>
     const TG = "astra_in_space";
     const TG_URL = ["https://", "t.", "me/"].join("");
@@ -403,7 +516,7 @@
     ];
 
     let curCol = "Свет";
-    let filtered = products.filter((p) => p.collection === curCol);
+    let filtered = products.slice();
     let idx = 0;
     let currentPhotoIdx = 0;
     let detailOpen = false;
@@ -419,10 +532,12 @@
     document.getElementById("trade-tg-btn").href = TG_URL + TG + "?text=" + tradeMsg;
 
     function snapshotState() {
+      const active = filtered[idx];
       return {
         dw: true,
         curCol,
-        idx,
+        productCollection: active ? active.collection : "",
+        productName: active ? active.name : "",
         currentPhotoIdx,
         detailOpen,
         tradeOpen,
@@ -520,7 +635,6 @@
         box.appendChild(b);
       });
     }
-
     function openCollectionGrid(c, push = false) {
       curCol = c;
       filtered = products.filter((p) => p.collection === c);
@@ -554,7 +668,7 @@
 
     function resetToAll(push = false) {
       curCol = "Свет";
-      filtered = products.filter((p) => p.collection === curCol);
+      filtered = products.slice();
       idx = 0;
       detailOpen = false;
       tradeOpen = false;
@@ -641,20 +755,19 @@
     }
 
     function nextProduct(push = false) {
+      if (products.length <= 1) return;
+
       const current = filtered[idx];
+      const candidates = products.filter((p) => p !== current);
+      const picked = candidates[Math.floor(Math.random() * candidates.length)];
+
       filtered = products.slice();
-      if (filtered.length <= 1) return;
-      const foundIdx = current ? filtered.indexOf(current) : -1;
-      idx = foundIdx >= 0 ? foundIdx : 0;
+      idx = filtered.indexOf(picked);
+      curCol = picked.collection;
+      lightboxOpen = false;
 
       const titleEl = document.getElementById("product-title");
       const beforeTop = titleEl.getBoundingClientRect().top;
-      let nextIdx = idx;
-      while (nextIdx === idx) {
-        nextIdx = Math.floor(Math.random() * filtered.length);
-      }
-      idx = nextIdx;
-      curCol = filtered[idx].collection;
       renderProduct();
       requestAnimationFrame(() => {
         const afterTop = titleEl.getBoundingClientRect().top;
@@ -706,9 +819,8 @@
         needRearm = true;
         return;
       }
+
       curCol = st.curCol && st.curCol !== "Все работы" ? st.curCol : "Свет";
-      filtered = products.filter((p) => p.collection === curCol);
-      idx = typeof st.idx === "number" && filtered[st.idx] ? st.idx : 0;
       detailOpen = Boolean(st.detailOpen);
       tradeOpen = Boolean(st.tradeOpen);
       lightboxOpen = Boolean(st.lightboxOpen);
@@ -717,19 +829,27 @@
       if (st.view === "grid") {
         openCollectionGrid(curCol, false);
       } else {
+        filtered = products.slice();
+        const found = filtered.findIndex(
+          (p) => p.collection === st.productCollection && p.name === st.productName
+        );
+        idx = found >= 0 ? found : 0;
+        curCol = filtered[idx].collection;
+
         document.getElementById("collection-screen").style.display = "none";
         document.getElementById("product-screen").style.display = "block";
         renderProduct();
-        if (typeof st.currentPhotoIdx === "number" && filtered[idx] && filtered[idx].images.length) {
+        if (typeof st.currentPhotoIdx === "number" && filtered[idx] && filtered[idx].images[st.currentPhotoIdx]) {
           setActivePhoto(st.currentPhotoIdx);
         }
       }
 
+      const modal = document.getElementById("lightbox-modal");
       if (lightboxOpen && filtered[idx] && filtered[idx].images.length) {
         updateLightboxView();
-        document.getElementById("lightbox-modal").classList.add("open");
+        modal.classList.add("open");
       } else {
-        document.getElementById("lightbox-modal").classList.remove("open");
+        modal.classList.remove("open");
       }
     });
 
