@@ -442,6 +442,51 @@
           </div>
         </div>
       </div>
+    </section>
+
+    <section id="collection-screen" style="display: none;">
+      <div class="col-grid-header">
+        <h2 id="grid-col-title" class="col-grid-title"></h2>
+        <span class="back-link" style="margin-top: 0;" onclick="resetToAll(true)">На главную</span>
+      </div>
+      <div id="collection-grid" class="col-grid"></div>
+    </section>
+
+    <section class="collections-sec">
+      <h3>Коллекции</h3>
+      <div id="collections-list" class="collections-list"></div>
+    </section>
+
+    <section class="trade-sec">
+      <button type="button" class="trade-trigger" onclick="toggleTradePanel(true)">Дизайнерам и проектам</button>
+      <div id="trade-panel" class="trade-panel" aria-hidden="true">
+        <div class="trade-panel-inner">
+          <div class="trade-card">
+            <h4>Комплектация интерьеров</h4>
+            <p>Изготавливаем предметы под размеры и характер пространства — для домов, кафе, бутик-отелей и студий.</p>
+            <div class="trade-actions">
+              <a id="trade-tg-btn" class="btn btn-primary" target="_blank" rel="noopener noreferrer">Обсудить в Telegram</a>
+              <span class="back-link" onclick="toggleTradePanel(true)">Закрыть</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-bottom">
+    <a id="footer-tg" class="tg-pill" target="_blank" rel="noopener noreferrer">Telegram Driftwood Studio</a>
+  </footer>
+
+  <div id="lightbox-modal" class="modal-bg" onclick="if(event.target===this) closeLightbox(true)">
+    <button type="button" class="lb-close" onclick="closeLightbox(true)">✕</button>
+    <div class="lb-wrap" id="lb-swipe-area">
+      <button type="button" id="lb-prev-btn" class="lb-nav lb-prev" onclick="stepLightbox(-1)">‹</button>
+      <img id="lightbox-img" class="lightbox-img" src="" alt="" />
+      <button type="button" id="lb-next-btn" class="lb-nav lb-next" onclick="stepLightbox(1)">›</button>
+    </div>
+    <div id="lb-counter" class="lb-counter"></div>
+  </div>
   <script>
     const TG = "astra_in_space";
     const TG_URL = ["https://", "t.", "me/"].join("");
